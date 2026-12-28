@@ -1,0 +1,25 @@
+# GRID raw data — proprietary, NEVER commit/redistribute.
+# Data clone lives OUTSIDE this repo (../cloud9-grid-data or $STL_DATA_DIR).
+grid-data/
+cloud9-grid-data/
+*.zst
+*.jsonl
+*.jsonl.zst
+# Derived datasets stay ignored; only the small aggregate excerpt in
+# ui/data.json (counts/rates for judges) is tracked.
+derived/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+
+# JetBrains personal state
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+
+# Internal team working docs (not part of the public submission repo)
+BRIEF.md
+docs/COMPETITORS.md
+docs/VIDEO-PLAN.md

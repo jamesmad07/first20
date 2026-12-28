@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FIRST20 — Early-Utility Tell Reader</title>
+    <style>
+        :root {
+            --bg: #0b1020;
+            --card: #141b31;
+            --line: #26304f;
+            --txt: #eef2ff;
+            --mut: #9aa7c7;
+            --acc: #37d5a5;
+            --warn: #ffb454;
+            --bad: #ff6b7a;
+            --blue: #5aa2ff
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Segoe UI, Roboto, sans-serif;
+            background: radial-gradient(1000px 500px at 20% -10%, #1b2a52, var(--bg));
+            color: var(--txt)
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 20px 48px
+        }
+
+        h1 {
+            font-size: 44px;
+            margin: 0;
+            letter-spacing: .5px
+        }
+
+        h1 span {
+            color: var(--acc)
+        }
+
+        .sub {
+            color: var(--mut);
+            font-size: 17px;
+            max-width: 820px;
+            line-height: 1.5
+        }
+
+        .banner {
+            display: none;
+            background: #3a2a10;
+            border: 1px solid var(--warn);
+            color: #ffd9a0;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin: 16px 0;
+            font-weight: 600
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:1.15fr .85fr;
+            gap: 16px
+        }
+
+        @media (max-width: 860px) {
+            .grid {
+                grid-template-columns:1fr
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px
+        }
+
+        .card h2 {
+            margin: 0 0 6px;
+            font-size: 19px
+        }
+
+        .mut {
+            color: var(--mut);
+            font-size: 13.5px;
+            line-height: 1.5
+        }
+
+        select, button {
+            background: #0e1530;
+            color: var(--txt);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 8px 11px;
+            font-size: 14px
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button.on {
+            background: var(--acc);
+            color: #06251b;
+            border-color: var(--acc);
+            font-weight: 700
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 12px 0
+        }
+
+        .bar {
+            margin: 12px 0
+        }
+
+        .bar .lab {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 5px
+        }
+
+        .track {
+            height: 20px;
+            background: #0a0f22;
+            border-radius: 7px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--acc));
+            border-radius: 7px
+        }
+
+        .whisk {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            border-left: 2px solid #fff;
+            border-right: 2px solid #fff;
+            opacity: .75
+        }
+
+        .big {
+            font-size: 34px;
+            font-weight: 800
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        .kpi {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px
+        }
+
+        .kpi .v {
+            font-size: 27px;
+            font-weight: 800
+        }
+
+        .kpi .l {
+            color: var(--mut);
+            font-size: 12.5px;
+            margin-top: 3px;
+            line-height: 1.4
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px
+        }
+
+        th, td {
+            text-align: left;
+            padding: 7px 8px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            color: var(--mut);
+            font-weight: 600
+        }
+
+        .anti {
+            border-left: 5px solid var(--acc);
+            background: #10241f;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 16px;
+            line-height: 1.55
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block
+        }
+
+        .foot {
+            color: var(--mut);
+            font-size: 12.5px;
+            line-height: 1.6;
+            margin-top: 18px
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>FIRST<span>20</span></h1>
+    <p class="sub">From utility cast in the <b>first 20 seconds</b> of a round, which site will they hit — and how much
+        should a coach trust that signal? Every probability ships with its sample size and a Wilson 95% interval,
+        validated on held-out series.</p>
+    <div class="banner" id="synth">⚠ SYNTHETIC DEMO DATA — UI development only. These numbers are not GRID results. Run
+        the pipeline on a local GRID clone to replace them.
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+        <section class="card"><h2>1 · Pick the tell you just saw</h2>
+            <div class="row"><label class="mut" for="map">Map</label><select id="map"></select>
+                <span class="mut">Early utility (0–20s) concentrated toward:</span></div>
+            <div class="row" id="patterns"></div>
+            <svg id="schematic" viewBox="0 0 640 360" role="img" aria-label="Original schematic map"></svg>
+            <p class="mut" id="schematicNote">Original schematic — no Riot map art. Site letters are plant clusters
+                calibrated to real callouts (valorant-api.com site anchors); marker positions are schematic, not map
+                geometry. Markers = early-cast concentration.</p>
+            <div class="row"><button id="exportBrief">Download one-page brief (.md)</button>
+                <button onclick="window.print()">Print / PDF</button></div>
+        </section>
+        <section class="card"><h2>2 · Where the round goes</h2>
+            <div id="bars"></div>
+            <h2 style="margin-top:20px">3 · Anti-strat call</h2>
+            <div class="anti" id="anti"></div>
+            <p class="mut" id="evidence"></p>
+        </section>
+    </div>
+    <section class="card" style="margin-top:16px"><h2>Strongest ability tells (train set, n ≥ 20, ranked by Wilson lower
+        bound)</h2>
+        <div style="overflow-x:auto">
+            <table id="tells">
+                <thead>
+                <tr>
+                    <th>Map</th>
+                    <th>Ability</th>
+                    <th>Cast zone</th>
+                    <th>Timing</th>
+                    <th>Hit</th>
+                    <th>Rate</th>
+                    <th>Wilson 95%</th>
+                    <th>n</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+    <section class="card" style="margin-top:16px"><h2>Held-out variants (same split, all reported — no
+        cherry-picking)</h2>
+        <div style="overflow-x:auto">
+            <table id="variants">
+                <thead>
+                <tr>
+                    <th>Variant</th>
+                    <th>Accuracy</th>
+                    <th>Wilson 95%</th>
+                    <th>Baseline</th>
+                    <th>Lift</th>
+                    <th>Lift bootstrap 95%</th>
+                    <th>n</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <p class="mut" id="verdict"></p>
+    </section>
+    <section class="card" style="margin-top:16px" id="temporalCard" hidden><h2>Temporal validation &amp; probability
+        calibration</h2>
+        <p class="mut" id="temporal"></p>
+        <div style="overflow-x:auto">
+            <table id="calib">
+                <thead>
+                <tr>
+                    <th>Promised probability bin</th>
+                    <th>Mean promised</th>
+                    <th>Actually happened</th>
+                    <th>n</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div style="overflow-x:auto">
+            <table id="strata">
+                <thead>
+                <tr>
+                    <th>Held-out stratum</th>
+                    <th>Accuracy</th>
+                    <th>Baseline</th>
+                    <th>Lift</th>
+                    <th>n</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+    <section class="card" style="margin-top:16px" id="teamsCard" hidden><h2>Most readable attacking teams
+        (descriptive, all rounds, n ≥ 80 planted with a tell)</h2>
+        <p class="mut">Share of planted attacker rounds where the dominant early-utility zone already equals the
+            plant site. High = their first 20 seconds give the round away; Cloud9 self-scout is in Method below.</p>
+        <div style="overflow-x:auto">
+            <table id="teams">
+                <thead>
+                <tr>
+                    <th>Team</th>
+                    <th>Readable rate</th>
+                    <th>Wilson 95%</th>
+                    <th>n</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+    <section class="card" style="margin-top:16px"><h2>Method &amp; honesty checks</h2>
+        <p class="mut" id="method"></p>
+        <div class="row"><label class="mut">Judge/coach local import (.jsonl feed, parsed in your browser, never
+            uploaded):</label>
+            <input type="file" id="import" accept=".jsonl,.txt"><span class="mut" id="importOut"></span></div>
+    </section>
+    <p class="foot">FIRST20 · Cloud9 × JetBrains Sky's The Limit 2026, Category 1. Code MIT. GRID data is proprietary
+        and is not bundled — only small derived aggregates (counts/rates) are shown. Not endorsed by Riot Games.</p>
+</div>
+<script>
+    let D = null, map = null, pattern = null;
+    const $ = id => document.getElementById(id), pct = x => x == null ? '—' : (100 * x).toFixed(1) + '%';
+    fetch('data.json').then(r => r.json()).then(d => {
+        D = d;
+        init()
+    }).catch(e => {
+        $('bars').textContent = 'Could not load data.json — serve this folder (python3 -m http.server) or run the pipeline.'
+    });
+
+    function init() {
+        if (D.synthetic) $('synth').style.display = 'block';
+        const h = D.held_out, m = D.meta;
+        $('kpis').innerHTML = [
+            [h.all_planted.acc, 'held-out accuracy (planted rounds, n=' + h.all_planted.n + ')'],
+            [h.all_planted.baseline_acc, 'per-map majority baseline, same rounds'],
+            [null, 'lift ' + (h.all_planted.lift_pp >= 0 ? '+' : '') + h.all_planted.lift_pp + ' pp · bootstrap 95% [' + h.lift_bootstrap95_pp.join(', ') + '] pp'],
+        ].map(([v, l]) => `<div class="kpi"><div class="v">${v == null ? 'Δ' : pct(v)}</div><div class="l">${l}</div></div>`).join('');
+        const maps = Object.keys(D.per_map);
+        $('map').innerHTML = maps.map(x => `<option value="${x}">${x[0].toUpperCase() + x.slice(1)}</option>`).join('');
+        map = maps.slice().sort((a, b) => D.per_map[b].test_n - D.per_map[a].test_n)[0];
+        $('map').value = map;
+        $('map').onchange = e => {
+            map = e.target.value;
+            render()
+        };
+        pattern = D.patterns.filter(p => p.map === map && p.pattern !== 'none' && p.n >= 50)
+                .sort((a, b) => b.top_rate - a.top_rate)[0]?.pattern
+            || D.patterns.find(p => p.map === map).pattern;
+        const tb = document.querySelector('#tells tbody');
+        tb.innerHTML = D.top_tells.slice(0, 12).map(t => `<tr><td>${t.map[0].toUpperCase() + t.map.slice(1)}</td><td>${t.ability}</td><td>${t.zone}</td><td>${t.timing}</td><td><b>${t.hit_site}</b></td><td>${pct(t.rate)}</td><td>${pct(t.wilson95[0])}–${pct(t.wilson95[1])}</td><td>${t.n}</td></tr>`).join('') || '<tr><td colspan="8">No ability tell reached n ≥ 20 yet.</td></tr>';
+        const vt = document.querySelector('#variants tbody');
+        if (D.variants) {
+            vt.innerHTML = Object.entries(D.variants).map(([k, v]) => `<tr><td>${k.replaceAll('_', ' ')}</td><td><b>${pct(v.acc)}</b></td><td>${pct(v.wilson95[0])}–${pct(v.wilson95[1])}</td><td>${pct(v.baseline_acc)}</td><td>${v.lift_pp >= 0 ? '+' : ''}${v.lift_pp} pp</td><td>[${v.lift_bootstrap95_pp.join(', ')}] pp</td><td>${v.n}</td></tr>`).join('');
+        }
+        const ci = h.lift_bootstrap95_pp;
+        $('verdict').innerHTML = D.synthetic ? 'Synthetic data: no verdict.' : (ci[0] > 0
+            ? `<b style="color:var(--acc)">Verdict: the early-utility tell beats the majority baseline on held-out series</b> (lift bootstrap 95% [${ci.join(', ')}] pp excludes 0).`
+            : `<b style="color:var(--warn)">Verdict: lift is not proven</b> — bootstrap 95% [${ci.join(', ')}] pp includes 0, so do not over-rotate on this tell alone.`);
+        if (D.temporal && D.held_out.calibration) {
+            $('temporalCard').hidden = false;
+            const t = D.temporal;
+            $('temporal').innerHTML = `Random splits can flatter a tell if the meta drifts, so the same model is also trained on the <b>earliest ${t.meta.train_series} series</b> and scored on the <b>latest ${t.meta.test_series} series</b> (${t.meta.split}): <b>${pct(t.held_out.all_planted.acc)}</b> vs ${pct(t.held_out.all_planted.baseline_acc)} baseline, lift ${t.held_out.all_planted.lift_pp >= 0 ? '+' : ''}${t.held_out.all_planted.lift_pp} pp (bootstrap 95% [${t.held_out.lift_bootstrap95_pp.join(', ')}] pp, n=${t.held_out.all_planted.n}). Calibration below is the headline split: when the model promises a probability, how often does it happen?`;
+            document.querySelector('#calib tbody').innerHTML = D.held_out.calibration.map(c => `<tr><td>${c.bin}</td><td>${pct(c.mean_promised)}</td><td><b>${pct(c.actual_rate)}</b></td><td>${c.n}</td></tr>`).join('');
+            const strata = {...(h.by_round_phase || {}), ...(h.by_operator || {})};
+            document.querySelector('#strata tbody').innerHTML = Object.entries(strata).map(([k, v]) => `<tr><td>${k.replaceAll('_', ' ')}</td><td><b>${pct(v.acc)}</b></td><td>${pct(v.baseline_acc)}</td><td>${v.lift_pp >= 0 ? '+' : ''}${v.lift_pp} pp</td><td>${v.n}</td></tr>`).join('');
+        }
+        if (D.team_readability && D.team_readability.length) {
+            $('teamsCard').hidden = false;
+            document.querySelector('#teams tbody').innerHTML = D.team_readability.map(t => `<tr><td>${t.team}</td><td><b>${pct(t.readable_rate)}</b></td><td>${pct(t.wilson95[0])}–${pct(t.wilson95[1])}</td><td>${t.n}</td></tr>`).join('');
+        }
+        $('exportBrief').onclick = () => {
+            const p = D.patterns.find(x => x.map === map && x.pattern === pattern);
+            const lines = [`# FIRST20 brief — ${map} · tell ${pattern}`, '',
+                `Anti-strat: ${$('anti').textContent}`, '',
+                `Held-out accuracy ${pct(h.all_planted.acc)} vs baseline ${pct(h.all_planted.baseline_acc)} (lift ${h.all_planted.lift_pp} pp, n=${h.all_planted.n}, ${m.series_total} series, ${m.rounds_total} rounds).`,
+                D.temporal ? `Temporal validation (train earlier, test later): ${pct(D.temporal.held_out.all_planted.acc)} vs ${pct(D.temporal.held_out.all_planted.baseline_acc)} (n=${D.temporal.held_out.all_planted.n}).` : '',
+                '', '## Strongest ability tells (train, n≥20)',
+                ...D.top_tells.slice(0, 5).map(t => `- ${t.map}: ${t.ability} toward ${t.zone} (${t.timing}) → hit ${t.hit_site} ${pct(t.rate)} (Wilson ${pct(t.wilson95[0])}–${pct(t.wilson95[1])}, n=${t.n})`),
+                '', `Cloud9 self-scout readability: ${pct(D.cloud9_self_scout.readable_rate)} (n=${D.cloud9_self_scout.with_tell}).`,
+                'Aggregates only; GRID raw data not included. Not endorsed by Riot Games.'];
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/markdown'}));
+            a.download = `first20-brief-${map}.md`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        };
+        $('method').textContent = `Source: ${m.source}. ${m.rounds_total.toLocaleString()} rounds · ${m.series_total} series · ${m.games_total} games · maps: ${m.maps.join(', ')}. Planted rounds ${m.planted_rounds.toLocaleString()} (label coverage ${pct(m.planted_rounds / m.rounds_total)}); unplanted rounds are excluded from accuracy, not guessed. Split ${m.split} (${m.train_series} train / ${m.test_series} test series) so no round leaks across the split. Strong-tell subset: ${pct(h.strong_tell.acc)} vs ${pct(h.strong_tell.baseline_acc)} baseline (n=${h.strong_tell.n}). Operator-timing pivot: ${pct(D.operator_pivot.acc)} vs ${pct(D.operator_pivot.baseline_acc_same_subset)} on its subset (n=${D.operator_pivot.n}). Cloud9 self-scout readability: ${pct(D.cloud9_self_scout.readable_rate)} of C9 planted attacker rounds with a tell (n=${D.cloud9_self_scout.with_tell}).${h.by_plant_time ? ` By plant time: ${Object.entries(h.by_plant_time).map(([k, v]) => `${k} ${pct(v.acc)} vs ${pct(v.baseline_acc)} (lift ${v.lift_pp >= 0 ? '+' : ''}${v.lift_pp} pp, n=${v.n})`).join(' · ')} — the tell is strongest on fast executes and weakens as rounds slow down and rotate.` : ''}${D.multi_seed ? ` Across split seeds ${D.multi_seed.seeds[0]}–${D.multi_seed.seeds.at(-1)}, headline lift averaged +${D.multi_seed.lift_pp_mean} pp (range ${D.multi_seed.lift_pp_min} to ${D.multi_seed.lift_pp_max} pp).` : ''}${D.site_calibration ? ` Site letters calibrated per map against valorant-api.com callout anchors (${Object.keys(D.site_calibration).length} maps; worst anchor distance ${Math.max(...Object.values(D.site_calibration).map(c=>c.max_anchor_distance_m))} m).` : ''}`;
+        render();
+    }
+
+    function render() {
+        const sites0 = D.per_map[map].sites;
+        const pats = D.patterns.filter(p => p.map === map && p.pattern !== 'none' && sites0.includes(p.pattern.split('-')[0])).map(p => p.pattern);
+        if (!pats.includes(pattern)) pattern = pats[0];
+        $('patterns').innerHTML = pats.map(p => `<button data-p="${p}" class="${p === pattern ? 'on' : ''}">${p.replace('-', ' · ')}</button>`).join('');
+        document.querySelectorAll('#patterns button').forEach(b => b.onclick = () => {
+            pattern = b.dataset.p;
+            render()
+        });
+        const p = D.patterns.find(x => x.map === map && x.pattern === pattern), sites = D.per_map[map].sites;
+        const dist = sites.map(s => [s, (p.dist[s] || 0) / p.n]);
+        $('bars').innerHTML = dist.map(([s, v]) => `<div class="bar"><div class="lab"><span>Hit <b>${s}</b></span><span>${pct(v)} · ${p.dist[s] || 0}/${p.n} rounds</span></div>
+  <div class="track"><div class="fill" style="width:${100 * v}%"></div>${s === p.top_site ? `<div class="whisk" style="left:${100 * p.wilson95[0]}%;width:${100 * (p.wilson95[1] - p.wilson95[0])}%"></div>` : ''}</div></div>`).join('')
+            + `<p class="mut">White whiskers = Wilson 95% interval on the top site. Pattern “${pattern}” on this map in train (per-map table; pooling maps mixes site semantics).</p>`;
+        const strong = p.top_rate >= 0.6 && p.wilson95[0] >= 0.5;
+        $('anti').innerHTML = strong
+            ? `Stack <b>3 toward ${p.top_site}</b> and play retake-light on the far site. This tell converted to a ${p.top_site} hit in <b>${pct(p.top_rate)}</b> of ${p.n} train rounds (Wilson ${pct(p.wilson95[0])}–${pct(p.wilson95[1])}).`
+            : `Hold the default <b>2–1–2</b>. This tell is not trustworthy enough to over-rotate: top site ${p.top_site} at ${pct(p.top_rate)} (Wilson ${pct(p.wilson95[0])}–${pct(p.wilson95[1])}, n=${p.n}).`;
+        $('evidence').textContent = `Held-out check: model ${pct(D.held_out.with_tell.acc)} vs baseline ${pct(D.held_out.with_tell.baseline_acc)} on planted rounds with a tell (n=${D.held_out.with_tell.n}).`;
+        drawMap(p);
+    }
+
+    function drawMap(p) {
+        const sites = D.per_map[map].sites, cents = D.per_map[map].centroids_norm;
+        const pos = sites.map((s, i) => cents[i] ? [80 + cents[i][0] * 480, 300 - cents[i][1] * 240] : [140 + i * 180, 180]);
+        const dom = pattern.split('-')[0];
+        $('schematic').innerHTML = `
+  <rect x="30" y="25" width="580" height="310" rx="18" fill="#0a0f22" stroke="#26304f"/>
+  <path d="M70 300 C220 300 240 90 400 80 L570 70" stroke="#26304f" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <path d="M70 300 C220 300 240 90 400 80 L570 70" stroke="#5aa2ff" stroke-width="2" stroke-dasharray="7 7" fill="none"/>
+  <text x="66" y="330" fill="#9aa7c7" font-size="13">attacker spawn (schematic)</text>
+  ${sites.map((s, i) => `<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="${s === dom ? 46 : 36}" fill="${s === dom ? '#37d5a5' : '#26304f'}" fill-opacity="${s === dom ? 0.85 : 0.9}"/>
+   <text x="${pos[i][0]}" y="${pos[i][1] + 7}" text-anchor="middle" font-size="24" font-weight="800" fill="${s === dom ? '#06251b' : '#eef2ff'}">${s}</text>
+   ${s === dom ? `<circle cx="${pos[i][0] - 58}" cy="${pos[i][1] + 34}" r="7" fill="#ffb454"/><circle cx="${pos[i][0] - 38}" cy="${pos[i][1] + 52}" r="7" fill="#ffb454"/><text x="${pos[i][0] - 92}" y="${pos[i][1] + 78}" fill="#ffb454" font-size="12">0–20s utility</text>` : ''}`).join('')}
+  <text x="470" y="330" fill="#9aa7c7" font-size="13">${map[0].toUpperCase() + map.slice(1)}</text>`;
+    }
+
+    $('import').onchange = async e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const txt = await f.text();
+        let casts = 0, plants = 0, rounds = 0;
+        for (const line of txt.split('\n')) {
+            if (line.includes('player-used-ability')) casts++;
+            if (line.includes('plantBomb')) plants++;
+            if (line.includes('round-ended-freezetime')) rounds++;
+        }
+        $('importOut').textContent = `${f.name}: ${rounds} round starts, ${casts} ability-cast envelopes, ${plants} plant envelopes (counted locally).`;
+    };
+</script>
+</body>
+</html>
