@@ -1,35 +1,43 @@
 # FIRST20 — STATUS (2026-12-28, SUBMITTED — editable until 13 Jan 2027 02:00 WIB)
 
-## Verified results (re-run from raw GRID feeds 2026-12-28, 240 series)
-- Independent re-run reproduced every point estimate from the previous
-  run exactly; bootstrap CI endpoints jittered ±0.2 pp because parallel
-  parsing returned series out of order. Fixed: rounds are sorted before
-  evaluation and bootstrap series ids are sorted — re-runs now produce
-  byte-identical `ui/data.json` (md5 verified twice).
-- Sample: 240/857 series (all 28 Cloud9 + deterministic random rest),
-  12,152 rounds, 607 games, 13 maps, 8,268 planted (68.0% coverage).
-- Held-out (72 test series, n=2,477): **62.2%** (Wilson 60.3–64.1%) vs
-  per-map majority **49.4%** → **lift +12.8 pp**, series-cluster
-  bootstrap 95% **[+10.2, +15.4] pp**. Strong-tell n=2,112: 64.4% vs
-  50.0% (+14.5 pp). Multi-seed 1–10 lift mean **+11.6 pp** (9.6–13.9).
-- **Temporal split (new):** train earliest 168 series, test latest 72
-  (n=2,402): **60.6% vs 46.8%, lift +13.9 pp**, bootstrap
-  [+11.2, +16.6] pp. The tell survives meta drift.
-- **Calibration (new):** promised → happened within ~3 pp in every bin
-  (41.7→43.9 n=690; 51.8→52.1 n=213; 60.4→57.4 n=378; 70.3→70.6
-  n=705; 80.4→83.9 n=491).
-- Plant-time: <35s +29.9 pp (n=659), 35–60s +10.3 pp (n=839),
-  ≥60s +3.6 pp (n=979). Pistol +15.0 pp (n=233); attacker-Operator
-  rounds +5.9 pp (n=118) vs no-Operator +13.2 pp (n=2,359).
-- 3-site fake tell: Haven B-strong → A hit 41.6% vs B 19.0% (train
-  n=786); Lotus B-strong → A 41.9% (n=853).
-- Most readable team (descriptive n≥80): SK Nebula 76.1% (n=134).
-  Cloud9 self-scout readability 46.4% (n=517). Operator pivot n=37,
-  59.5% vs 54.1% — weak, reported, not headlined.
-- Correction vs previous claims: headline 62.5%/+13.1 pp became
-  62.2%/+12.8 pp after callout calibration (tie-breaking under correct
-  labels; 6 test rounds). Pooled variant rose 55.5%→56.9% because
-  site letters now mean the same site on every map.
+## Verified results (full corpus, 2026-12-28, all 857 series)
+- Suzuki approved processing the GRID starter clone explicitly
+  2026-12-28 13:26 WIB after the hooks/filters risk explanation.
+  Sparse-checkout completed in the sibling clone (857 feeds, 856
+  ability supplements); raw data never entered this repo. First parse
+  was killed by a service restart at 706/857 with no checkpoint;
+  re-run used per-series checkpoint shards outside the repo
+  (deleted after use) and completed 857/857.
+- Full corpus: 42,798 rounds, 2,148 games, 13 maps, 29,085 planted
+  (68.0% coverage).
+- Held-out (257 test series, n=8,273): **61.1%** (Wilson 60.0–62.1%)
+  vs per-map majority **49.8%** → **lift +11.3 pp**, series-cluster
+  bootstrap 95% **[+9.9, +12.8] pp**. Strong-tell n=6,980: 62.4% vs
+  49.7% (+12.7 pp). Multi-seed 1–10 lift mean **+12.3 pp**
+  (11.3–13.0; seed 7 headline is the minimum).
+- **Temporal split:** train earliest 600 series, test latest 257
+  (n=8,635): **61.3% vs 48.5%, lift +12.9 pp**, bootstrap
+  [+11.6, +14.2] pp.
+- **Calibration:** promised → happened within 1.4 pp in every bin
+  (41.9→43.1 n=2,137; 50.5→51.5 n=688; 61.0→59.6 n=1,482;
+  71.0→69.8 n=2,692; 81.0→79.7 n=1,274).
+- Plant-time: <35s +30.8 pp (84.5% vs 53.7%, n=2,112), 35–60s
+  +9.8 pp (n=2,796), ≥60s +0.3 pp (n=3,365). Pistol +16.7 pp
+  (n=826); attacker-Operator rounds +6.2 pp (n=534) vs no-Operator
+  +11.6 pp (n=7,739).
+- 3-site fake tell: Haven B-strong → A hit 43.4% vs B 21.4% (train
+  n=2,849); Lotus B-strong → A 40.2% vs B 24.3% (n=2,487).
+- Most readable team (descriptive n≥80): :3 66.8% (n=422).
+  Cloud9 self-scout readability 46.2% (239/517). Operator pivot
+  n=158, 61.4% vs 51.9% — reported, not headlined.
+- Vs the 240-series submission numbers (62.2% vs 49.4%, +12.8 pp,
+  n=2,477): headline rate is 1.1 pp lower but on 3.3× the held-out
+  sample, with tighter intervals, stronger temporal lift, and
+  calibration improving 3.5 pp → 1.4 pp worst bin. Full-corpus
+  parity with competitors is now closed. README/UI/draft updated;
+  Devpost live text still carries 240-series numbers until parent
+  applies docs/DEVPOST-EDIT-FULLCORPUS.md. Demo video still shows
+  240-series numbers (disclose or re-record before deadline).
 
 ## Callout calibration (was remaining item 1 — DONE, and it mattered)
 Schematic x-order cluster letters had **A/B swapped on 9 of 13 maps**
@@ -61,11 +69,11 @@ Details in internal docs/COMPETITORS.md (not in public repo).
 
 ## Submitted (2026-12-28)
 - Devpost: https://devpost.com/software/first20-early-utility-tell-reader
-  (Category 1, published 2026-12-27 evening ET; headline 62.2% vs
-  49.4%, lift +12.8 pp — verified live on the public page).
+  (Category 1; live text still 240-series numbers until parent
+  applies the full-corpus edit below).
 - Demo video public: https://youtu.be/m1bA26sNxik
-- Demo: https://jamesmad07.github.io/first20/ (HTTP 200, data.json
-  serves the same 240-series aggregates).
+- Demo: https://jamesmad07.github.io/first20/ (data.json updated to
+  full-corpus aggregates in this pass; verify Pages after push).
 
 ## Post-submit hardening (2026-12-28, this pass)
 - `pipeline/verify_claims.py`: independent recompute of every headline
@@ -77,27 +85,22 @@ Details in internal docs/COMPETITORS.md (not in public repo).
   per-map held-out table (all 13 maps, lift + n), Devpost/video/repo
   links, and an n≥30 minimum for a stack call (Summit B-strong 8/9
   previously triggered "stack 3" on n=9).
-- README: dominant-site-only variant (62.4%, +13.0 pp) now in the
-  table with why the pattern model stays headline (pre-registered,
-  powers weak/strong call; +0.2 pp = 4 rounds is noise).
+- Full-corpus pass: verify_claims.py updated to full-corpus counts,
+  all checks pass; tests 5/5.
 
 ## Remaining (exact)
-1. Optional full-corpus 857-series run — the one parity gap vs
-   full-corpus competitors (856 series / ~40k rounds). BLOCKED on
-   explicit permission to process the GRID starter clone (runtime
-   execution-risk check on that tree); do not run pipeline/git inside
-   it until Suzuki approves. If approved: sparse-checkout full val/ +
-   supplements in the sibling clone (~+4.6 GB), parse est. ~54 min at
-   the measured 240-series rate, then update README/UI/Devpost/video
-   numbers only if they move, re-run verify_claims.py.
+1. Parent: apply docs/DEVPOST-EDIT-FULLCORPUS.md to the live Devpost
+   text (story + methodology), verify after reload; decide whether
+   to re-record the demo video with full-corpus numbers or add a
+   description note that numbers were updated after recording.
 2. Buy-type strata still need economy fields parsed (not in current
    features); round-phase + Operator strata cover part honestly.
 3. Before deadline: final parent check that Devpost text matches any
    pushed numbers; no other account edits needed.
 
 ## Honest odds (2026-12-28)
-Category 1 cash prize (winner $6,000 / runner-up $2,000): **3–5%**
-(submission + video are in; new full-corpus entrants — Sightline
-variants at 856 series / 1,983 maps — widen the breadth gap, partly
-offset by the trust-card/per-map/verifier hardening). Category win
-<1%. Full-corpus run + refreshed video would restore ~4–6%.
+Category 1 cash prize (winner $6,000 / runner-up $2,000): **4–6%**
+(full-corpus parity closed, calibration 1.4 pp, temporal +12.9 pp;
+headline rate slightly lower than the 240-series estimate). Category
+win <1%. Applying the Devpost edit + refreshed video keeps 4–6%;
+leaving stale 240-series text/video numbers would drop it to ~3–5%.

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "rounds_total": 12152,
-    "series_total": 240,
-    "games_total": 607,
+    "rounds_total": 42798,
+    "series_total": 857,
+    "games_total": 2148,
     "maps": [
       "abyss",
       "ascent",
@@ -18,351 +18,337 @@
       "summit",
       "sunset"
     ],
-    "planted_rounds": 8268,
-    "train_series": 168,
-    "test_series": 72,
+    "planted_rounds": 29085,
+    "train_series": 600,
+    "test_series": 257,
     "split": "by series (match), 70/30, seed 7",
     "tell_window_s": 20.0,
     "label": "plant site (raw feed label if present, else train-fitted plant cluster)",
-    "source": "GRID starter (derived aggregates only)",
-    "series_sampled": 240
+    "source": "GRID starter full corpus (derived aggregates only)",
+    "series_sampled": 857
   },
   "held_out": {
     "all_planted": {
-      "n": 2477,
-      "correct": 1541,
-      "acc": 0.6221,
+      "n": 8273,
+      "correct": 5054,
+      "acc": 0.6109,
       "wilson95": [
-        0.603,
-        0.641
+        0.6,
+        0.621
       ],
-      "baseline_correct": 1223,
-      "baseline_acc": 0.4937,
-      "lift_pp": 12.84
+      "baseline_correct": 4121,
+      "baseline_acc": 0.4981,
+      "lift_pp": 11.28
     },
     "with_tell": {
-      "n": 2455,
-      "correct": 1536,
-      "acc": 0.6257,
+      "n": 8184,
+      "correct": 5009,
+      "acc": 0.612,
       "wilson95": [
-        0.606,
-        0.645
+        0.601,
+        0.623
       ],
-      "baseline_correct": 1209,
-      "baseline_acc": 0.4925,
-      "lift_pp": 13.32
+      "baseline_correct": 4064,
+      "baseline_acc": 0.4966,
+      "lift_pp": 11.55
     },
     "strong_tell": {
-      "n": 2112,
-      "correct": 1361,
-      "acc": 0.6444,
+      "n": 6980,
+      "correct": 4356,
+      "acc": 0.6241,
       "wilson95": [
-        0.624,
-        0.665
+        0.613,
+        0.635
       ],
-      "baseline_correct": 1055,
-      "baseline_acc": 0.4995,
-      "lift_pp": 14.49
+      "baseline_correct": 3470,
+      "baseline_acc": 0.4971,
+      "lift_pp": 12.69
     },
     "lift_bootstrap95_pp": [
-      10.21,
-      15.37
+      9.88,
+      12.79
     ],
-    "log_loss": 0.7383,
+    "log_loss": 0.7468,
     "by_plant_time": {
       "plant<35s": {
-        "n": 659,
-        "correct": 545,
-        "acc": 0.827,
+        "n": 2112,
+        "correct": 1785,
+        "acc": 0.8452,
         "wilson95": [
-          0.796,
-          0.854
+          0.829,
+          0.86
         ],
-        "baseline_correct": 348,
-        "baseline_acc": 0.5281,
-        "lift_pp": 29.89
+        "baseline_correct": 1135,
+        "baseline_acc": 0.5374,
+        "lift_pp": 30.78
       },
       "plant35-60s": {
-        "n": 839,
-        "correct": 495,
-        "acc": 0.59,
+        "n": 2796,
+        "correct": 1646,
+        "acc": 0.5887,
         "wilson95": [
-          0.556,
-          0.623
+          0.57,
+          0.607
         ],
-        "baseline_correct": 409,
-        "baseline_acc": 0.4875,
-        "lift_pp": 10.25
+        "baseline_correct": 1372,
+        "baseline_acc": 0.4907,
+        "lift_pp": 9.8
       },
       "plant>=60s": {
-        "n": 979,
-        "correct": 501,
-        "acc": 0.5117,
+        "n": 3365,
+        "correct": 1623,
+        "acc": 0.4823,
         "wilson95": [
-          0.48,
-          0.543
+          0.465,
+          0.499
         ],
-        "baseline_correct": 466,
-        "baseline_acc": 0.476,
-        "lift_pp": 3.58
+        "baseline_correct": 1614,
+        "baseline_acc": 0.4796,
+        "lift_pp": 0.27
       }
     },
     "by_round_phase": {
       "pistol_rounds_1_13": {
-        "n": 233,
-        "correct": 149,
-        "acc": 0.6395,
+        "n": 826,
+        "correct": 551,
+        "acc": 0.6671,
         "wilson95": [
-          0.576,
+          0.634,
           0.698
         ],
-        "baseline_correct": 114,
-        "baseline_acc": 0.4893,
-        "lift_pp": 15.02
+        "baseline_correct": 413,
+        "baseline_acc": 0.5,
+        "lift_pp": 16.71
       },
       "first_half_non_pistol": {
-        "n": 1284,
-        "correct": 793,
-        "acc": 0.6176,
+        "n": 4537,
+        "correct": 2782,
+        "acc": 0.6132,
         "wilson95": [
-          0.591,
-          0.644
+          0.599,
+          0.627
         ],
-        "baseline_correct": 626,
-        "baseline_acc": 0.4875,
-        "lift_pp": 13.01
+        "baseline_correct": 2242,
+        "baseline_acc": 0.4942,
+        "lift_pp": 11.9
       },
       "second_half_non_pistol": {
-        "n": 929,
-        "correct": 579,
-        "acc": 0.6233,
+        "n": 2790,
+        "correct": 1654,
+        "acc": 0.5928,
         "wilson95": [
-          0.592,
-          0.654
+          0.574,
+          0.611
         ],
-        "baseline_correct": 465,
-        "baseline_acc": 0.5005,
-        "lift_pp": 12.27
+        "baseline_correct": 1400,
+        "baseline_acc": 0.5018,
+        "lift_pp": 9.1
       },
       "overtime_25_plus": {
-        "n": 31,
-        "correct": 20,
-        "acc": 0.6452,
+        "n": 120,
+        "correct": 67,
+        "acc": 0.5583,
         "wilson95": [
           0.469,
-          0.789
+          0.644
         ],
-        "baseline_correct": 18,
-        "baseline_acc": 0.5806,
-        "lift_pp": 6.45
+        "baseline_correct": 66,
+        "baseline_acc": 0.55,
+        "lift_pp": 0.83
       }
     },
     "by_operator": {
       "attacker_operator_present": {
-        "n": 118,
-        "correct": 67,
-        "acc": 0.5678,
+        "n": 534,
+        "correct": 295,
+        "acc": 0.5524,
         "wilson95": [
-          0.478,
-          0.654
+          0.51,
+          0.594
         ],
-        "baseline_correct": 60,
-        "baseline_acc": 0.5085,
-        "lift_pp": 5.93
+        "baseline_correct": 262,
+        "baseline_acc": 0.4906,
+        "lift_pp": 6.18
       },
       "no_attacker_operator": {
-        "n": 2359,
-        "correct": 1474,
-        "acc": 0.6248,
+        "n": 7739,
+        "correct": 4759,
+        "acc": 0.6149,
         "wilson95": [
-          0.605,
-          0.644
+          0.604,
+          0.626
         ],
-        "baseline_correct": 1163,
-        "baseline_acc": 0.493,
-        "lift_pp": 13.18
+        "baseline_correct": 3859,
+        "baseline_acc": 0.4986,
+        "lift_pp": 11.63
       }
     },
     "calibration": [
       {
         "bin": "0.30-0.45",
-        "mean_promised": 0.417,
-        "actual_rate": 0.439,
-        "n": 690
+        "mean_promised": 0.419,
+        "actual_rate": 0.431,
+        "n": 2137
       },
       {
         "bin": "0.45-0.55",
-        "mean_promised": 0.518,
-        "actual_rate": 0.521,
-        "n": 213
+        "mean_promised": 0.505,
+        "actual_rate": 0.515,
+        "n": 688
       },
       {
         "bin": "0.55-0.65",
-        "mean_promised": 0.604,
-        "actual_rate": 0.574,
-        "n": 378
+        "mean_promised": 0.61,
+        "actual_rate": 0.596,
+        "n": 1482
       },
       {
         "bin": "0.65-0.75",
-        "mean_promised": 0.703,
-        "actual_rate": 0.706,
-        "n": 705
+        "mean_promised": 0.71,
+        "actual_rate": 0.698,
+        "n": 2692
       },
       {
         "bin": "0.75-1.00",
-        "mean_promised": 0.804,
-        "actual_rate": 0.839,
-        "n": 491
+        "mean_promised": 0.81,
+        "actual_rate": 0.797,
+        "n": 1274
       }
     ]
   },
   "team_readability": [
     {
-      "team": "SK Nebula",
-      "readable": 102,
-      "n": 134,
-      "readable_rate": 0.761,
-      "wilson95": [
-        0.682,
-        0.825
-      ]
-    },
-    {
-      "team": "Wadada",
-      "readable": 69,
-      "n": 98,
-      "readable_rate": 0.704,
-      "wilson95": [
-        0.607,
-        0.785
-      ]
-    },
-    {
       "team": ":3",
-      "readable": 95,
-      "n": 150,
-      "readable_rate": 0.633,
+      "readable": 282,
+      "n": 422,
+      "readable_rate": 0.668,
       "wilson95": [
-        0.554,
-        0.706
+        0.622,
+        0.711
       ]
     },
     {
-      "team": "FlyQuest Red",
-      "readable": 83,
-      "n": 132,
-      "readable_rate": 0.629,
+      "team": "KTANA GC",
+      "readable": 74,
+      "n": 114,
+      "readable_rate": 0.649,
       "wilson95": [
-        0.544,
-        0.706
+        0.558,
+        0.731
       ]
     },
     {
-      "team": "Sentinels",
-      "readable": 122,
-      "n": 196,
-      "readable_rate": 0.622,
+      "team": "KISS",
+      "readable": 59,
+      "n": 91,
+      "readable_rate": 0.648,
       "wilson95": [
-        0.553,
-        0.687
+        0.546,
+        0.739
       ]
     },
     {
       "team": "MIBR (2)",
-      "readable": 116,
-      "n": 192,
-      "readable_rate": 0.604,
+      "readable": 548,
+      "n": 848,
+      "readable_rate": 0.646,
       "wilson95": [
-        0.534,
-        0.671
-      ]
-    },
-    {
-      "team": "Zen Esports (2)",
-      "readable": 73,
-      "n": 121,
-      "readable_rate": 0.603,
-      "wilson95": [
-        0.514,
-        0.686
-      ]
-    },
-    {
-      "team": "MIBR (1)",
-      "readable": 115,
-      "n": 191,
-      "readable_rate": 0.602,
-      "wilson95": [
-        0.531,
-        0.669
-      ]
-    },
-    {
-      "team": "Wadadaa",
-      "readable": 48,
-      "n": 80,
-      "readable_rate": 0.6,
-      "wilson95": [
-        0.49,
-        0.7
-      ]
-    },
-    {
-      "team": "VISA KR\u00dc Blaze",
-      "readable": 112,
-      "n": 187,
-      "readable_rate": 0.599,
-      "wilson95": [
-        0.527,
-        0.667
-      ]
-    },
-    {
-      "team": "Ghost Gaming",
-      "readable": 70,
-      "n": 118,
-      "readable_rate": 0.593,
-      "wilson95": [
-        0.503,
+        0.613,
         0.678
       ]
     },
     {
-      "team": "Team Falcons Vega",
-      "readable": 62,
-      "n": 105,
-      "readable_rate": 0.59,
+      "team": "G\u00eanias do Bem",
+      "readable": 102,
+      "n": 158,
+      "readable_rate": 0.646,
       "wilson95": [
-        0.495,
-        0.68
+        0.568,
+        0.716
+      ]
+    },
+    {
+      "team": "Puppy Thieves",
+      "readable": 71,
+      "n": 110,
+      "readable_rate": 0.645,
+      "wilson95": [
+        0.553,
+        0.729
+      ]
+    },
+    {
+      "team": "NRG",
+      "readable": 233,
+      "n": 362,
+      "readable_rate": 0.644,
+      "wilson95": [
+        0.593,
+        0.691
+      ]
+    },
+    {
+      "team": "KR\u00dc Esports",
+      "readable": 194,
+      "n": 308,
+      "readable_rate": 0.63,
+      "wilson95": [
+        0.575,
+        0.682
+      ]
+    },
+    {
+      "team": "Aussie & Friends",
+      "readable": 97,
+      "n": 155,
+      "readable_rate": 0.626,
+      "wilson95": [
+        0.547,
+        0.698
+      ]
+    },
+    {
+      "team": "HYPA HYPA Esports",
+      "readable": 65,
+      "n": 104,
+      "readable_rate": 0.625,
+      "wilson95": [
+        0.529,
+        0.712
+      ]
+    },
+    {
+      "team": "Legiowon",
+      "readable": 80,
+      "n": 129,
+      "readable_rate": 0.62,
+      "wilson95": [
+        0.534,
+        0.699
+      ]
+    },
+    {
+      "team": "Wadadaa",
+      "readable": 109,
+      "n": 176,
+      "readable_rate": 0.619,
+      "wilson95": [
+        0.546,
+        0.688
       ]
     }
   ],
   "site_calibration": {
-    "lotus": {
-      "cluster_to_site": {
-        "A": "C",
-        "B": "B",
-        "C": "A"
-      },
-      "anchor_distance_m": {
-        "A": 19.4,
-        "B": 11.8,
-        "C": 21.7
-      },
-      "max_anchor_distance_m": 21.7,
-      "schematic_was_wrong": true
-    },
-    "fracture": {
+    "pearl": {
       "cluster_to_site": {
         "A": "B",
         "B": "A"
       },
       "anchor_distance_m": {
-        "A": 16.9,
-        "B": 16.7
+        "A": 8.2,
+        "B": 15.7
       },
-      "max_anchor_distance_m": 16.9,
+      "max_anchor_distance_m": 15.7,
       "schematic_was_wrong": true
     },
     "split": {
@@ -371,10 +357,36 @@
         "B": "A"
       },
       "anchor_distance_m": {
-        "A": 22.8,
-        "B": 18.2
+        "A": 23.0,
+        "B": 18.0
       },
-      "max_anchor_distance_m": 22.8,
+      "max_anchor_distance_m": 23.0,
+      "schematic_was_wrong": true
+    },
+    "bind": {
+      "cluster_to_site": {
+        "A": "A",
+        "B": "B"
+      },
+      "anchor_distance_m": {
+        "A": 12.6,
+        "B": 20.8
+      },
+      "max_anchor_distance_m": 20.8,
+      "schematic_was_wrong": false
+    },
+    "lotus": {
+      "cluster_to_site": {
+        "A": "C",
+        "B": "B",
+        "C": "A"
+      },
+      "anchor_distance_m": {
+        "A": 19.4,
+        "B": 11.7,
+        "C": 21.5
+      },
+      "max_anchor_distance_m": 21.5,
       "schematic_was_wrong": true
     },
     "haven": {
@@ -384,11 +396,11 @@
         "C": "A"
       },
       "anchor_distance_m": {
-        "A": 21.5,
-        "B": 8.8,
-        "C": 18.8
+        "A": 21.4,
+        "B": 8.9,
+        "C": 18.6
       },
-      "max_anchor_distance_m": 21.5,
+      "max_anchor_distance_m": 21.4,
       "schematic_was_wrong": true
     },
     "abyss": {
@@ -397,46 +409,22 @@
         "B": "A"
       },
       "anchor_distance_m": {
-        "A": 9.9,
-        "B": 17.9
+        "A": 9.5,
+        "B": 18.5
       },
-      "max_anchor_distance_m": 17.9,
+      "max_anchor_distance_m": 18.5,
       "schematic_was_wrong": true
     },
-    "pearl": {
+    "fracture": {
       "cluster_to_site": {
         "A": "B",
         "B": "A"
       },
       "anchor_distance_m": {
-        "A": 8.4,
-        "B": 15.7
+        "A": 16.8,
+        "B": 15.5
       },
-      "max_anchor_distance_m": 15.7,
-      "schematic_was_wrong": true
-    },
-    "bind": {
-      "cluster_to_site": {
-        "A": "A",
-        "B": "B"
-      },
-      "anchor_distance_m": {
-        "A": 15.2,
-        "B": 23.0
-      },
-      "max_anchor_distance_m": 23.0,
-      "schematic_was_wrong": false
-    },
-    "ascent": {
-      "cluster_to_site": {
-        "A": "B",
-        "B": "A"
-      },
-      "anchor_distance_m": {
-        "A": 10.4,
-        "B": 19.3
-      },
-      "max_anchor_distance_m": 19.3,
+      "max_anchor_distance_m": 16.8,
       "schematic_was_wrong": true
     },
     "icebox": {
@@ -445,11 +433,23 @@
         "B": "B"
       },
       "anchor_distance_m": {
-        "A": 18.2,
-        "B": 16.7
+        "A": 18.4,
+        "B": 16.6
       },
-      "max_anchor_distance_m": 18.2,
+      "max_anchor_distance_m": 18.4,
       "schematic_was_wrong": false
+    },
+    "ascent": {
+      "cluster_to_site": {
+        "A": "B",
+        "B": "A"
+      },
+      "anchor_distance_m": {
+        "A": 10.6,
+        "B": 19.2
+      },
+      "max_anchor_distance_m": 19.2,
+      "schematic_was_wrong": true
     },
     "sunset": {
       "cluster_to_site": {
@@ -457,10 +457,10 @@
         "B": "A"
       },
       "anchor_distance_m": {
-        "A": 15.5,
-        "B": 16.9
+        "A": 16.1,
+        "B": 16.8
       },
-      "max_anchor_distance_m": 16.9,
+      "max_anchor_distance_m": 16.8,
       "schematic_was_wrong": true
     },
     "corrode": {
@@ -469,10 +469,10 @@
         "B": "A"
       },
       "anchor_distance_m": {
-        "A": 14.8,
-        "B": 9.0
+        "A": 14.6,
+        "B": 9.3
       },
-      "max_anchor_distance_m": 14.8,
+      "max_anchor_distance_m": 14.6,
       "schematic_was_wrong": true
     },
     "breeze": {
@@ -481,10 +481,10 @@
         "B": "B"
       },
       "anchor_distance_m": {
-        "A": 23.5,
-        "B": 20.7
+        "A": 23.1,
+        "B": 20.3
       },
-      "max_anchor_distance_m": 23.5,
+      "max_anchor_distance_m": 23.1,
       "schematic_was_wrong": false
     },
     "summit": {
@@ -493,374 +493,710 @@
         "B": "B"
       },
       "anchor_distance_m": {
-        "A": 17.3,
-        "B": 11.0
+        "A": 16.0,
+        "B": 11.4
       },
-      "max_anchor_distance_m": 17.3,
+      "max_anchor_distance_m": 16.0,
       "schematic_was_wrong": false
     }
   },
   "patterns": [
     {
-      "map": "lotus",
+      "map": "haven",
       "pattern": "B-strong",
-      "n": 853,
+      "n": 2849,
       "dist": {
-        "A": 357,
-        "B": 213,
-        "C": 283
+        "A": 1236,
+        "B": 610,
+        "C": 1003
       },
       "top_site": "A",
-      "top_rate": 0.419,
+      "top_rate": 0.434,
       "wilson95": [
-        0.386,
+        0.416,
         0.452
       ]
     },
     {
-      "map": "haven",
+      "map": "lotus",
       "pattern": "B-strong",
-      "n": 786,
+      "n": 2487,
       "dist": {
-        "A": 327,
-        "B": 149,
-        "C": 310
+        "A": 1000,
+        "B": 604,
+        "C": 883
       },
       "top_site": "A",
-      "top_rate": 0.416,
+      "top_rate": 0.402,
       "wilson95": [
-        0.382,
-        0.451
+        0.383,
+        0.421
       ]
     },
     {
       "map": "split",
       "pattern": "B-strong",
-      "n": 326,
+      "n": 1204,
       "dist": {
-        "A": 120,
-        "B": 206
+        "A": 430,
+        "B": 774
       },
       "top_site": "B",
-      "top_rate": 0.632,
+      "top_rate": 0.643,
       "wilson95": [
-        0.578,
-        0.682
-      ]
-    },
-    {
-      "map": "ascent",
-      "pattern": "A-strong",
-      "n": 257,
-      "dist": {
-        "A": 174,
-        "B": 83
-      },
-      "top_site": "A",
-      "top_rate": 0.677,
-      "wilson95": [
-        0.618,
-        0.731
-      ]
-    },
-    {
-      "map": "ascent",
-      "pattern": "B-strong",
-      "n": 217,
-      "dist": {
-        "A": 69,
-        "B": 148
-      },
-      "top_site": "B",
-      "top_rate": 0.682,
-      "wilson95": [
-        0.617,
-        0.74
-      ]
-    },
-    {
-      "map": "icebox",
-      "pattern": "A-strong",
-      "n": 207,
-      "dist": {
-        "A": 147,
-        "B": 60
-      },
-      "top_site": "A",
-      "top_rate": 0.71,
-      "wilson95": [
-        0.645,
-        0.768
+        0.615,
+        0.669
       ]
     },
     {
       "map": "pearl",
       "pattern": "A-strong",
-      "n": 201,
+      "n": 859,
       "dist": {
-        "A": 148,
-        "B": 53
+        "A": 628,
+        "B": 231
       },
       "top_site": "A",
-      "top_rate": 0.736,
+      "top_rate": 0.731,
       "wilson95": [
-        0.671,
-        0.792
+        0.7,
+        0.76
       ]
     },
     {
       "map": "pearl",
       "pattern": "B-strong",
-      "n": 198,
+      "n": 790,
       "dist": {
-        "A": 57,
-        "B": 141
-      },
-      "top_site": "B",
-      "top_rate": 0.712,
-      "wilson95": [
-        0.645,
-        0.771
-      ]
-    },
-    {
-      "map": "haven",
-      "pattern": "C-strong",
-      "n": 194,
-      "dist": {
-        "A": 29,
-        "B": 10,
-        "C": 155
-      },
-      "top_site": "C",
-      "top_rate": 0.799,
-      "wilson95": [
-        0.737,
-        0.849
-      ]
-    },
-    {
-      "map": "split",
-      "pattern": "A-strong",
-      "n": 188,
-      "dist": {
-        "A": 148,
-        "B": 40
-      },
-      "top_site": "A",
-      "top_rate": 0.787,
-      "wilson95": [
-        0.723,
-        0.84
-      ]
-    },
-    {
-      "map": "sunset",
-      "pattern": "B-strong",
-      "n": 172,
-      "dist": {
-        "A": 47,
-        "B": 125
-      },
-      "top_site": "B",
-      "top_rate": 0.727,
-      "wilson95": [
-        0.656,
-        0.788
-      ]
-    },
-    {
-      "map": "bind",
-      "pattern": "A-strong",
-      "n": 150,
-      "dist": {
-        "A": 105,
-        "B": 45
-      },
-      "top_site": "A",
-      "top_rate": 0.7,
-      "wilson95": [
-        0.622,
-        0.768
-      ]
-    },
-    {
-      "map": "lotus",
-      "pattern": "B-weak",
-      "n": 146,
-      "dist": {
-        "A": 75,
-        "B": 15,
-        "C": 56
-      },
-      "top_site": "A",
-      "top_rate": 0.514,
-      "wilson95": [
-        0.433,
-        0.593
-      ]
-    },
-    {
-      "map": "sunset",
-      "pattern": "A-strong",
-      "n": 128,
-      "dist": {
-        "A": 97,
-        "B": 31
-      },
-      "top_site": "A",
-      "top_rate": 0.758,
-      "wilson95": [
-        0.677,
-        0.824
-      ]
-    },
-    {
-      "map": "fracture",
-      "pattern": "B-strong",
-      "n": 120,
-      "dist": {
-        "A": 37,
-        "B": 83
-      },
-      "top_site": "B",
-      "top_rate": 0.692,
-      "wilson95": [
-        0.604,
-        0.767
-      ]
-    },
-    {
-      "map": "corrode",
-      "pattern": "A-strong",
-      "n": 112,
-      "dist": {
-        "A": 66,
-        "B": 46
-      },
-      "top_site": "A",
-      "top_rate": 0.589,
-      "wilson95": [
-        0.497,
-        0.676
-      ]
-    },
-    {
-      "map": "lotus",
-      "pattern": "C-strong",
-      "n": 111,
-      "dist": {
-        "A": 9,
-        "B": 3,
-        "C": 99
-      },
-      "top_site": "C",
-      "top_rate": 0.892,
-      "wilson95": [
-        0.82,
-        0.937
-      ]
-    },
-    {
-      "map": "bind",
-      "pattern": "B-strong",
-      "n": 106,
-      "dist": {
-        "A": 47,
-        "B": 59
-      },
-      "top_site": "B",
-      "top_rate": 0.557,
-      "wilson95": [
-        0.462,
-        0.648
-      ]
-    },
-    {
-      "map": "haven",
-      "pattern": "B-weak",
-      "n": 104,
-      "dist": {
-        "A": 54,
-        "B": 9,
-        "C": 41
-      },
-      "top_site": "A",
-      "top_rate": 0.519,
-      "wilson95": [
-        0.424,
-        0.613
-      ]
-    },
-    {
-      "map": "abyss",
-      "pattern": "A-strong",
-      "n": 99,
-      "dist": {
-        "A": 54,
-        "B": 45
-      },
-      "top_site": "A",
-      "top_rate": 0.545,
-      "wilson95": [
-        0.448,
-        0.64
-      ]
-    },
-    {
-      "map": "corrode",
-      "pattern": "B-strong",
-      "n": 93,
-      "dist": {
-        "A": 31,
-        "B": 62
-      },
-      "top_site": "B",
-      "top_rate": 0.667,
-      "wilson95": [
-        0.566,
-        0.754
-      ]
-    },
-    {
-      "map": "fracture",
-      "pattern": "A-strong",
-      "n": 74,
-      "dist": {
-        "A": 56,
-        "B": 18
-      },
-      "top_site": "A",
-      "top_rate": 0.757,
-      "wilson95": [
-        0.648,
-        0.84
-      ]
-    },
-    {
-      "map": "icebox",
-      "pattern": "B-strong",
-      "n": 74,
-      "dist": {
-        "A": 22,
-        "B": 52
+        "A": 235,
+        "B": 555
       },
       "top_site": "B",
       "top_rate": 0.703,
       "wilson95": [
-        0.591,
-        0.795
+        0.67,
+        0.733
+      ]
+    },
+    {
+      "map": "split",
+      "pattern": "A-strong",
+      "n": 766,
+      "dist": {
+        "A": 609,
+        "B": 157
+      },
+      "top_site": "A",
+      "top_rate": 0.795,
+      "wilson95": [
+        0.765,
+        0.822
+      ]
+    },
+    {
+      "map": "icebox",
+      "pattern": "A-strong",
+      "n": 762,
+      "dist": {
+        "A": 534,
+        "B": 228
+      },
+      "top_site": "A",
+      "top_rate": 0.701,
+      "wilson95": [
+        0.667,
+        0.732
+      ]
+    },
+    {
+      "map": "haven",
+      "pattern": "C-strong",
+      "n": 714,
+      "dist": {
+        "A": 115,
+        "B": 38,
+        "C": 561
+      },
+      "top_site": "C",
+      "top_rate": 0.786,
+      "wilson95": [
+        0.754,
+        0.814
+      ]
+    },
+    {
+      "map": "ascent",
+      "pattern": "A-strong",
+      "n": 708,
+      "dist": {
+        "A": 494,
+        "B": 214
+      },
+      "top_site": "A",
+      "top_rate": 0.698,
+      "wilson95": [
+        0.663,
+        0.73
+      ]
+    },
+    {
+      "map": "ascent",
+      "pattern": "B-strong",
+      "n": 652,
+      "dist": {
+        "A": 208,
+        "B": 444
+      },
+      "top_site": "B",
+      "top_rate": 0.681,
+      "wilson95": [
+        0.644,
+        0.716
+      ]
+    },
+    {
+      "map": "sunset",
+      "pattern": "B-strong",
+      "n": 644,
+      "dist": {
+        "A": 182,
+        "B": 462
+      },
+      "top_site": "B",
+      "top_rate": 0.717,
+      "wilson95": [
+        0.681,
+        0.751
+      ]
+    },
+    {
+      "map": "bind",
+      "pattern": "A-strong",
+      "n": 633,
+      "dist": {
+        "A": 475,
+        "B": 158
+      },
+      "top_site": "A",
+      "top_rate": 0.75,
+      "wilson95": [
+        0.715,
+        0.783
+      ]
+    },
+    {
+      "map": "bind",
+      "pattern": "B-strong",
+      "n": 456,
+      "dist": {
+        "A": 185,
+        "B": 271
+      },
+      "top_site": "B",
+      "top_rate": 0.594,
+      "wilson95": [
+        0.549,
+        0.638
+      ]
+    },
+    {
+      "map": "sunset",
+      "pattern": "A-strong",
+      "n": 453,
+      "dist": {
+        "A": 314,
+        "B": 139
+      },
+      "top_site": "A",
+      "top_rate": 0.693,
+      "wilson95": [
+        0.649,
+        0.734
+      ]
+    },
+    {
+      "map": "fracture",
+      "pattern": "B-strong",
+      "n": 448,
+      "dist": {
+        "A": 119,
+        "B": 329
+      },
+      "top_site": "B",
+      "top_rate": 0.734,
+      "wilson95": [
+        0.692,
+        0.773
+      ]
+    },
+    {
+      "map": "lotus",
+      "pattern": "B-weak",
+      "n": 423,
+      "dist": {
+        "A": 198,
+        "B": 66,
+        "C": 159
+      },
+      "top_site": "A",
+      "top_rate": 0.468,
+      "wilson95": [
+        0.421,
+        0.516
       ]
     },
     {
       "map": "breeze",
       "pattern": "A-strong",
-      "n": 59,
+      "n": 418,
       "dist": {
-        "A": 46,
-        "B": 13
+        "A": 321,
+        "B": 97
       },
       "top_site": "A",
+      "top_rate": 0.768,
+      "wilson95": [
+        0.725,
+        0.806
+      ]
+    },
+    {
+      "map": "haven",
+      "pattern": "B-weak",
+      "n": 407,
+      "dist": {
+        "A": 213,
+        "B": 31,
+        "C": 163
+      },
+      "top_site": "A",
+      "top_rate": 0.523,
+      "wilson95": [
+        0.475,
+        0.571
+      ]
+    },
+    {
+      "map": "icebox",
+      "pattern": "B-strong",
+      "n": 372,
+      "dist": {
+        "A": 89,
+        "B": 283
+      },
+      "top_site": "B",
+      "top_rate": 0.761,
+      "wilson95": [
+        0.715,
+        0.801
+      ]
+    },
+    {
+      "map": "corrode",
+      "pattern": "A-strong",
+      "n": 365,
+      "dist": {
+        "A": 237,
+        "B": 128
+      },
+      "top_site": "A",
+      "top_rate": 0.649,
+      "wilson95": [
+        0.599,
+        0.696
+      ]
+    },
+    {
+      "map": "corrode",
+      "pattern": "B-strong",
+      "n": 362,
+      "dist": {
+        "A": 106,
+        "B": 256
+      },
+      "top_site": "B",
+      "top_rate": 0.707,
+      "wilson95": [
+        0.658,
+        0.752
+      ]
+    },
+    {
+      "map": "abyss",
+      "pattern": "A-strong",
+      "n": 347,
+      "dist": {
+        "A": 203,
+        "B": 144
+      },
+      "top_site": "A",
+      "top_rate": 0.585,
+      "wilson95": [
+        0.533,
+        0.636
+      ]
+    },
+    {
+      "map": "fracture",
+      "pattern": "A-strong",
+      "n": 345,
+      "dist": {
+        "A": 269,
+        "B": 76
+      },
+      "top_site": "A",
+      "top_rate": 0.78,
+      "wilson95": [
+        0.733,
+        0.82
+      ]
+    },
+    {
+      "map": "lotus",
+      "pattern": "C-strong",
+      "n": 320,
+      "dist": {
+        "A": 20,
+        "B": 12,
+        "C": 288
+      },
+      "top_site": "C",
+      "top_rate": 0.9,
+      "wilson95": [
+        0.862,
+        0.928
+      ]
+    },
+    {
+      "map": "breeze",
+      "pattern": "B-strong",
+      "n": 264,
+      "dist": {
+        "A": 69,
+        "B": 195
+      },
+      "top_site": "B",
+      "top_rate": 0.739,
+      "wilson95": [
+        0.682,
+        0.788
+      ]
+    },
+    {
+      "map": "abyss",
+      "pattern": "B-strong",
+      "n": 178,
+      "dist": {
+        "A": 16,
+        "B": 162
+      },
+      "top_site": "B",
+      "top_rate": 0.91,
+      "wilson95": [
+        0.859,
+        0.944
+      ]
+    },
+    {
+      "map": "split",
+      "pattern": "A-weak",
+      "n": 173,
+      "dist": {
+        "A": 98,
+        "B": 75
+      },
+      "top_site": "A",
+      "top_rate": 0.566,
+      "wilson95": [
+        0.492,
+        0.638
+      ]
+    },
+    {
+      "map": "pearl",
+      "pattern": "A-weak",
+      "n": 152,
+      "dist": {
+        "A": 77,
+        "B": 75
+      },
+      "top_site": "A",
+      "top_rate": 0.507,
+      "wilson95": [
+        0.428,
+        0.585
+      ]
+    },
+    {
+      "map": "ascent",
+      "pattern": "A-weak",
+      "n": 148,
+      "dist": {
+        "A": 86,
+        "B": 62
+      },
+      "top_site": "A",
+      "top_rate": 0.581,
+      "wilson95": [
+        0.501,
+        0.658
+      ]
+    },
+    {
+      "map": "haven",
+      "pattern": "C-weak",
+      "n": 142,
+      "dist": {
+        "A": 43,
+        "B": 19,
+        "C": 80
+      },
+      "top_site": "C",
+      "top_rate": 0.563,
+      "wilson95": [
+        0.481,
+        0.642
+      ]
+    },
+    {
+      "map": "lotus",
+      "pattern": "A-strong",
+      "n": 131,
+      "dist": {
+        "A": 117,
+        "B": 8,
+        "C": 6
+      },
+      "top_site": "A",
+      "top_rate": 0.893,
+      "wilson95": [
+        0.829,
+        0.935
+      ]
+    },
+    {
+      "map": "pearl",
+      "pattern": "B-weak",
+      "n": 129,
+      "dist": {
+        "A": 70,
+        "B": 59
+      },
+      "top_site": "A",
+      "top_rate": 0.543,
+      "wilson95": [
+        0.457,
+        0.626
+      ]
+    },
+    {
+      "map": "haven",
+      "pattern": "A-strong",
+      "n": 120,
+      "dist": {
+        "A": 114,
+        "B": 4,
+        "C": 2
+      },
+      "top_site": "A",
+      "top_rate": 0.95,
+      "wilson95": [
+        0.895,
+        0.977
+      ]
+    },
+    {
+      "map": "sunset",
+      "pattern": "A-weak",
+      "n": 113,
+      "dist": {
+        "A": 55,
+        "B": 58
+      },
+      "top_site": "B",
+      "top_rate": 0.513,
+      "wilson95": [
+        0.422,
+        0.603
+      ]
+    },
+    {
+      "map": "split",
+      "pattern": "B-weak",
+      "n": 112,
+      "dist": {
+        "A": 67,
+        "B": 45
+      },
+      "top_site": "A",
+      "top_rate": 0.598,
+      "wilson95": [
+        0.506,
+        0.684
+      ]
+    },
+    {
+      "map": "bind",
+      "pattern": "A-weak",
+      "n": 110,
+      "dist": {
+        "A": 61,
+        "B": 49
+      },
+      "top_site": "A",
+      "top_rate": 0.555,
+      "wilson95": [
+        0.461,
+        0.644
+      ]
+    },
+    {
+      "map": "ascent",
+      "pattern": "B-weak",
+      "n": 99,
+      "dist": {
+        "A": 47,
+        "B": 52
+      },
+      "top_site": "B",
+      "top_rate": 0.525,
+      "wilson95": [
+        0.428,
+        0.621
+      ]
+    },
+    {
+      "map": "fracture",
+      "pattern": "A-weak",
+      "n": 89,
+      "dist": {
+        "A": 48,
+        "B": 41
+      },
+      "top_site": "A",
+      "top_rate": 0.539,
+      "wilson95": [
+        0.436,
+        0.639
+      ]
+    },
+    {
+      "map": "icebox",
+      "pattern": "A-weak",
+      "n": 88,
+      "dist": {
+        "A": 42,
+        "B": 46
+      },
+      "top_site": "B",
+      "top_rate": 0.523,
+      "wilson95": [
+        0.42,
+        0.624
+      ]
+    },
+    {
+      "map": "haven",
+      "pattern": "A-weak",
+      "n": 86,
+      "dist": {
+        "A": 79,
+        "B": 1,
+        "C": 6
+      },
+      "top_site": "A",
+      "top_rate": 0.919,
+      "wilson95": [
+        0.841,
+        0.96
+      ]
+    },
+    {
+      "map": "bind",
+      "pattern": "B-weak",
+      "n": 76,
+      "dist": {
+        "A": 43,
+        "B": 33
+      },
+      "top_site": "A",
+      "top_rate": 0.566,
+      "wilson95": [
+        0.454,
+        0.671
+      ]
+    },
+    {
+      "map": "sunset",
+      "pattern": "B-weak",
+      "n": 73,
+      "dist": {
+        "A": 37,
+        "B": 36
+      },
+      "top_site": "A",
+      "top_rate": 0.507,
+      "wilson95": [
+        0.395,
+        0.618
+      ]
+    },
+    {
+      "map": "fracture",
+      "pattern": "B-weak",
+      "n": 69,
+      "dist": {
+        "A": 33,
+        "B": 36
+      },
+      "top_site": "B",
+      "top_rate": 0.522,
+      "wilson95": [
+        0.406,
+        0.635
+      ]
+    },
+    {
+      "map": "lotus",
+      "pattern": "A-weak",
+      "n": 61,
+      "dist": {
+        "A": 42,
+        "B": 13,
+        "C": 6
+      },
+      "top_site": "A",
+      "top_rate": 0.689,
+      "wilson95": [
+        0.564,
+        0.791
+      ]
+    },
+    {
+      "map": "corrode",
+      "pattern": "A-weak",
+      "n": 61,
+      "dist": {
+        "A": 32,
+        "B": 29
+      },
+      "top_site": "A",
+      "top_rate": 0.525,
+      "wilson95": [
+        0.402,
+        0.645
+      ]
+    },
+    {
+      "map": "lotus",
+      "pattern": "C-weak",
+      "n": 59,
+      "dist": {
+        "A": 9,
+        "B": 4,
+        "C": 46
+      },
+      "top_site": "C",
       "top_rate": 0.78,
       "wilson95": [
         0.659,
@@ -868,85 +1204,53 @@
       ]
     },
     {
-      "map": "breeze",
-      "pattern": "B-strong",
+      "map": "corrode",
+      "pattern": "B-weak",
       "n": 54,
       "dist": {
-        "A": 16,
-        "B": 38
+        "A": 21,
+        "B": 33
       },
       "top_site": "B",
-      "top_rate": 0.704,
+      "top_rate": 0.611,
       "wilson95": [
-        0.572,
-        0.809
+        0.478,
+        0.73
       ]
     },
     {
-      "map": "split",
+      "map": "breeze",
       "pattern": "A-weak",
-      "n": 49,
+      "n": 51,
       "dist": {
-        "A": 28,
-        "B": 21
+        "A": 32,
+        "B": 19
       },
       "top_site": "A",
-      "top_rate": 0.571,
+      "top_rate": 0.627,
       "wilson95": [
-        0.433,
-        0.7
+        0.49,
+        0.747
       ]
     },
     {
-      "map": "pearl",
-      "pattern": "A-weak",
-      "n": 44,
+      "map": "breeze",
+      "pattern": "B-weak",
+      "n": 46,
       "dist": {
-        "A": 22,
+        "A": 24,
         "B": 22
       },
-      "top_site": "B",
-      "top_rate": 0.5,
-      "wilson95": [
-        0.358,
-        0.642
-      ]
-    },
-    {
-      "map": "lotus",
-      "pattern": "A-strong",
-      "n": 44,
-      "dist": {
-        "A": 42,
-        "B": 1,
-        "C": 1
-      },
       "top_site": "A",
-      "top_rate": 0.955,
+      "top_rate": 0.522,
       "wilson95": [
-        0.849,
-        0.987
+        0.381,
+        0.659
       ]
     },
     {
-      "map": "haven",
-      "pattern": "C-weak",
-      "n": 44,
-      "dist": {
-        "A": 12,
-        "B": 6,
-        "C": 26
-      },
-      "top_site": "C",
-      "top_rate": 0.591,
-      "wilson95": [
-        0.444,
-        0.723
-      ]
-    },
-    {
-      "map": "ascent",
-      "pattern": "A-weak",
+      "map": "fracture",
+      "pattern": "none",
       "n": 44,
       "dist": {
         "A": 27,
@@ -960,475 +1264,249 @@
       ]
     },
     {
-      "map": "ascent",
-      "pattern": "B-weak",
-      "n": 39,
-      "dist": {
-        "A": 20,
-        "B": 19
-      },
-      "top_site": "A",
-      "top_rate": 0.513,
-      "wilson95": [
-        0.362,
-        0.661
-      ]
-    },
-    {
       "map": "abyss",
-      "pattern": "B-strong",
-      "n": 36,
+      "pattern": "A-weak",
+      "n": 43,
       "dist": {
-        "A": 5,
-        "B": 31
+        "A": 17,
+        "B": 26
       },
       "top_site": "B",
-      "top_rate": 0.861,
+      "top_rate": 0.605,
       "wilson95": [
-        0.713,
-        0.939
+        0.456,
+        0.736
       ]
     },
     {
-      "map": "haven",
-      "pattern": "A-strong",
-      "n": 32,
+      "map": "lotus",
+      "pattern": "none",
+      "n": 37,
       "dist": {
-        "A": 31,
-        "C": 1
+        "A": 21,
+        "B": 1,
+        "C": 15
       },
       "top_site": "A",
-      "top_rate": 0.969,
+      "top_rate": 0.568,
       "wilson95": [
-        0.843,
-        0.994
+        0.409,
+        0.713
       ]
     },
     {
       "map": "split",
-      "pattern": "B-weak",
-      "n": 30,
+      "pattern": "none",
+      "n": 31,
       "dist": {
-        "A": 19,
-        "B": 11
+        "A": 21,
+        "B": 10
       },
       "top_site": "A",
-      "top_rate": 0.633,
+      "top_rate": 0.677,
       "wilson95": [
-        0.455,
-        0.781
+        0.501,
+        0.814
       ]
     },
     {
       "map": "icebox",
-      "pattern": "A-weak",
-      "n": 28,
+      "pattern": "B-weak",
+      "n": 31,
       "dist": {
-        "A": 11,
-        "B": 17
+        "A": 20,
+        "B": 11
       },
-      "top_site": "B",
-      "top_rate": 0.607,
+      "top_site": "A",
+      "top_rate": 0.645,
       "wilson95": [
-        0.424,
-        0.764
+        0.469,
+        0.789
       ]
     },
     {
-      "map": "haven",
-      "pattern": "A-weak",
-      "n": 25,
+      "map": "abyss",
+      "pattern": "B-weak",
+      "n": 30,
       "dist": {
-        "A": 25
+        "A": 18,
+        "B": 12
       },
       "top_site": "A",
-      "top_rate": 1.0,
+      "top_rate": 0.6,
       "wilson95": [
-        0.867,
-        1.0
+        0.423,
+        0.754
+      ]
+    },
+    {
+      "map": "bind",
+      "pattern": "none",
+      "n": 23,
+      "dist": {
+        "A": 9,
+        "B": 14
+      },
+      "top_site": "B",
+      "top_rate": 0.609,
+      "wilson95": [
+        0.408,
+        0.778
+      ]
+    },
+    {
+      "map": "ascent",
+      "pattern": "none",
+      "n": 16,
+      "dist": {
+        "A": 10,
+        "B": 6
+      },
+      "top_site": "A",
+      "top_rate": 0.625,
+      "wilson95": [
+        0.386,
+        0.815
       ]
     },
     {
       "map": "pearl",
-      "pattern": "B-weak",
-      "n": 25,
-      "dist": {
-        "A": 11,
-        "B": 14
-      },
-      "top_site": "B",
-      "top_rate": 0.56,
-      "wilson95": [
-        0.371,
-        0.733
-      ]
-    },
-    {
-      "map": "lotus",
-      "pattern": "A-weak",
-      "n": 24,
-      "dist": {
-        "A": 20,
-        "B": 2,
-        "C": 2
-      },
-      "top_site": "A",
-      "top_rate": 0.833,
-      "wilson95": [
-        0.641,
-        0.933
-      ]
-    },
-    {
-      "map": "bind",
-      "pattern": "A-weak",
-      "n": 24,
-      "dist": {
-        "A": 16,
-        "B": 8
-      },
-      "top_site": "A",
-      "top_rate": 0.667,
-      "wilson95": [
-        0.467,
-        0.82
-      ]
-    },
-    {
-      "map": "fracture",
-      "pattern": "B-weak",
-      "n": 22,
-      "dist": {
-        "A": 12,
-        "B": 10
-      },
-      "top_site": "A",
-      "top_rate": 0.545,
-      "wilson95": [
-        0.347,
-        0.731
-      ]
-    },
-    {
-      "map": "sunset",
-      "pattern": "A-weak",
-      "n": 22,
+      "pattern": "none",
+      "n": 15,
       "dist": {
         "A": 8,
-        "B": 14
-      },
-      "top_site": "B",
-      "top_rate": 0.636,
-      "wilson95": [
-        0.43,
-        0.803
-      ]
-    },
-    {
-      "map": "bind",
-      "pattern": "B-weak",
-      "n": 20,
-      "dist": {
-        "A": 12,
-        "B": 8
+        "B": 7
       },
       "top_site": "A",
-      "top_rate": 0.6,
+      "top_rate": 0.533,
       "wilson95": [
-        0.387,
-        0.781
-      ]
-    },
-    {
-      "map": "lotus",
-      "pattern": "C-weak",
-      "n": 19,
-      "dist": {
-        "A": 2,
-        "B": 1,
-        "C": 16
-      },
-      "top_site": "C",
-      "top_rate": 0.842,
-      "wilson95": [
-        0.624,
-        0.945
-      ]
-    },
-    {
-      "map": "abyss",
-      "pattern": "A-weak",
-      "n": 18,
-      "dist": {
-        "A": 9,
-        "B": 9
-      },
-      "top_site": "A",
-      "top_rate": 0.5,
-      "wilson95": [
-        0.29,
-        0.71
-      ]
-    },
-    {
-      "map": "corrode",
-      "pattern": "A-weak",
-      "n": 17,
-      "dist": {
-        "A": 5,
-        "B": 12
-      },
-      "top_site": "B",
-      "top_rate": 0.706,
-      "wilson95": [
-        0.469,
-        0.867
-      ]
-    },
-    {
-      "map": "fracture",
-      "pattern": "A-weak",
-      "n": 14,
-      "dist": {
-        "A": 8,
-        "B": 6
-      },
-      "top_site": "A",
-      "top_rate": 0.571,
-      "wilson95": [
-        0.326,
-        0.786
-      ]
-    },
-    {
-      "map": "sunset",
-      "pattern": "B-weak",
-      "n": 14,
-      "dist": {
-        "A": 6,
-        "B": 8
-      },
-      "top_site": "B",
-      "top_rate": 0.571,
-      "wilson95": [
-        0.326,
-        0.786
-      ]
-    },
-    {
-      "map": "summit",
-      "pattern": "A-strong",
-      "n": 14,
-      "dist": {
-        "A": 10,
-        "B": 4
-      },
-      "top_site": "A",
-      "top_rate": 0.714,
-      "wilson95": [
-        0.454,
-        0.883
-      ]
-    },
-    {
-      "map": "lotus",
-      "pattern": "none",
-      "n": 12,
-      "dist": {
-        "A": 7,
-        "B": 1,
-        "C": 4
-      },
-      "top_site": "A",
-      "top_rate": 0.583,
-      "wilson95": [
-        0.32,
-        0.807
-      ]
-    },
-    {
-      "map": "abyss",
-      "pattern": "B-weak",
-      "n": 10,
-      "dist": {
-        "A": 6,
-        "B": 4
-      },
-      "top_site": "A",
-      "top_rate": 0.6,
-      "wilson95": [
-        0.313,
-        0.832
-      ]
-    },
-    {
-      "map": "corrode",
-      "pattern": "B-weak",
-      "n": 10,
-      "dist": {
-        "A": 4,
-        "B": 6
-      },
-      "top_site": "B",
-      "top_rate": 0.6,
-      "wilson95": [
-        0.313,
-        0.832
-      ]
-    },
-    {
-      "map": "icebox",
-      "pattern": "B-weak",
-      "n": 9,
-      "dist": {
-        "A": 6,
-        "B": 3
-      },
-      "top_site": "A",
-      "top_rate": 0.667,
-      "wilson95": [
-        0.354,
-        0.879
-      ]
-    },
-    {
-      "map": "fracture",
-      "pattern": "none",
-      "n": 9,
-      "dist": {
-        "A": 5,
-        "B": 4
-      },
-      "top_site": "A",
-      "top_rate": 0.556,
-      "wilson95": [
-        0.267,
-        0.811
+        0.301,
+        0.752
       ]
     },
     {
       "map": "haven",
       "pattern": "none",
-      "n": 9,
+      "n": 14,
       "dist": {
-        "A": 4,
-        "B": 1,
-        "C": 4
+        "A": 7,
+        "B": 2,
+        "C": 5
       },
       "top_site": "A",
-      "top_rate": 0.444,
+      "top_rate": 0.5,
       "wilson95": [
-        0.189,
-        0.733
+        0.268,
+        0.732
       ]
     },
     {
       "map": "summit",
-      "pattern": "B-strong",
-      "n": 9,
+      "pattern": "A-strong",
+      "n": 13,
       "dist": {
-        "A": 1,
-        "B": 8
+        "A": 10,
+        "B": 3
       },
-      "top_site": "B",
-      "top_rate": 0.889,
+      "top_site": "A",
+      "top_rate": 0.769,
       "wilson95": [
-        0.565,
-        0.98
-      ]
-    },
-    {
-      "map": "split",
-      "pattern": "none",
-      "n": 7,
-      "dist": {
-        "A": 2,
-        "B": 5
-      },
-      "top_site": "B",
-      "top_rate": 0.714,
-      "wilson95": [
-        0.359,
+        0.497,
         0.918
       ]
     },
     {
-      "map": "bind",
-      "pattern": "none",
-      "n": 6,
+      "map": "summit",
+      "pattern": "B-strong",
+      "n": 13,
       "dist": {
-        "A": 3,
-        "B": 3
-      },
-      "top_site": "A",
-      "top_rate": 0.5,
-      "wilson95": [
-        0.188,
-        0.812
-      ]
-    },
-    {
-      "map": "ascent",
-      "pattern": "none",
-      "n": 6,
-      "dist": {
-        "A": 3,
-        "B": 3
-      },
-      "top_site": "A",
-      "top_rate": 0.5,
-      "wilson95": [
-        0.188,
-        0.812
-      ]
-    },
-    {
-      "map": "breeze",
-      "pattern": "B-weak",
-      "n": 6,
-      "dist": {
-        "A": 3,
-        "B": 3
-      },
-      "top_site": "A",
-      "top_rate": 0.5,
-      "wilson95": [
-        0.188,
-        0.812
-      ]
-    },
-    {
-      "map": "breeze",
-      "pattern": "A-weak",
-      "n": 4,
-      "dist": {
-        "A": 3,
-        "B": 1
-      },
-      "top_site": "A",
-      "top_rate": 0.75,
-      "wilson95": [
-        0.301,
-        0.954
-      ]
-    },
-    {
-      "map": "pearl",
-      "pattern": "none",
-      "n": 3,
-      "dist": {
-        "A": 1,
-        "B": 2
+        "A": 4,
+        "B": 9
       },
       "top_site": "B",
-      "top_rate": 0.667,
+      "top_rate": 0.692,
       "wilson95": [
-        0.208,
-        0.939
+        0.424,
+        0.873
+      ]
+    },
+    {
+      "map": "breeze",
+      "pattern": "none",
+      "n": 11,
+      "dist": {
+        "A": 7,
+        "B": 4
+      },
+      "top_site": "A",
+      "top_rate": 0.636,
+      "wilson95": [
+        0.354,
+        0.848
+      ]
+    },
+    {
+      "map": "sunset",
+      "pattern": "none",
+      "n": 5,
+      "dist": {
+        "A": 1,
+        "B": 4
+      },
+      "top_site": "B",
+      "top_rate": 0.8,
+      "wilson95": [
+        0.376,
+        0.964
       ]
     },
     {
       "map": "corrode",
+      "pattern": "none",
+      "n": 5,
+      "dist": {
+        "A": 3,
+        "B": 2
+      },
+      "top_site": "A",
+      "top_rate": 0.6,
+      "wilson95": [
+        0.231,
+        0.882
+      ]
+    },
+    {
+      "map": "summit",
+      "pattern": "A-weak",
+      "n": 5,
+      "dist": {
+        "A": 1,
+        "B": 4
+      },
+      "top_site": "B",
+      "top_rate": 0.8,
+      "wilson95": [
+        0.376,
+        0.964
+      ]
+    },
+    {
+      "map": "icebox",
+      "pattern": "none",
+      "n": 4,
+      "dist": {
+        "A": 2,
+        "B": 2
+      },
+      "top_site": "B",
+      "top_rate": 0.5,
+      "wilson95": [
+        0.15,
+        0.85
+      ]
+    },
+    {
+      "map": "abyss",
       "pattern": "none",
       "n": 3,
       "dist": {
@@ -1445,71 +1523,14 @@
     {
       "map": "summit",
       "pattern": "B-weak",
-      "n": 3,
+      "n": 1,
       "dist": {
-        "A": 3
+        "A": 1
       },
       "top_site": "A",
       "top_rate": 1.0,
       "wilson95": [
-        0.438,
-        1.0
-      ]
-    },
-    {
-      "map": "abyss",
-      "pattern": "none",
-      "n": 2,
-      "dist": {
-        "A": 1,
-        "B": 1
-      },
-      "top_site": "B",
-      "top_rate": 0.5,
-      "wilson95": [
-        0.095,
-        0.905
-      ]
-    },
-    {
-      "map": "icebox",
-      "pattern": "none",
-      "n": 2,
-      "dist": {
-        "A": 2
-      },
-      "top_site": "A",
-      "top_rate": 1.0,
-      "wilson95": [
-        0.342,
-        1.0
-      ]
-    },
-    {
-      "map": "breeze",
-      "pattern": "none",
-      "n": 2,
-      "dist": {
-        "A": 2
-      },
-      "top_site": "A",
-      "top_rate": 1.0,
-      "wilson95": [
-        0.342,
-        1.0
-      ]
-    },
-    {
-      "map": "summit",
-      "pattern": "A-weak",
-      "n": 2,
-      "dist": {
-        "A": 2
-      },
-      "top_site": "A",
-      "top_rate": 1.0,
-      "wilson95": [
-        0.342,
+        0.207,
         1.0
       ]
     }
@@ -1517,485 +1538,441 @@
   "top_tells": [
     {
       "map": "haven",
-      "ability": "poison-cloud",
-      "zone": "C",
-      "timing": "0-10s",
-      "n": 31,
-      "hit_site": "C",
-      "rate": 1.0,
-      "wilson95": [
-        0.89,
-        1.0
-      ],
-      "category": "smoke/wall"
-    },
-    {
-      "map": "split",
-      "ability": "blast-pack",
-      "zone": "A",
-      "timing": "10-20s",
-      "n": 28,
-      "hit_site": "A",
-      "rate": 1.0,
-      "wilson95": [
-        0.879,
-        1.0
-      ],
-      "category": "other"
-    },
-    {
-      "map": "haven",
-      "ability": "owl-drone",
-      "zone": "C",
-      "timing": "10-20s",
-      "n": 23,
-      "hit_site": "C",
-      "rate": 1.0,
-      "wilson95": [
-        0.857,
-        1.0
-      ],
-      "category": "recon/info"
-    },
-    {
-      "map": "haven",
-      "ability": "dark-cover",
-      "zone": "A",
-      "timing": "10-20s",
-      "n": 84,
-      "hit_site": "A",
-      "rate": 0.929,
-      "wilson95": [
-        0.853,
-        0.967
-      ],
-      "category": "smoke/wall"
-    },
-    {
-      "map": "haven",
-      "ability": "flashpoint",
-      "zone": "A",
-      "timing": "10-20s",
-      "n": 22,
-      "hit_site": "A",
-      "rate": 1.0,
-      "wilson95": [
-        0.851,
-        1.0
-      ],
-      "category": "flash/stun"
-    },
-    {
-      "map": "haven",
-      "ability": "nanoswarm",
-      "zone": "C",
-      "timing": "0-10s",
-      "n": 20,
-      "hit_site": "C",
-      "rate": 1.0,
-      "wilson95": [
-        0.839,
-        1.0
-      ],
-      "category": "recon/info"
-    },
-    {
-      "map": "lotus",
       "ability": "paranoia",
       "zone": "A",
       "timing": "10-20s",
-      "n": 30,
+      "n": 161,
       "hit_site": "A",
-      "rate": 0.967,
+      "rate": 0.95,
       "wilson95": [
-        0.833,
-        0.994
-      ],
-      "category": "flash/stun"
-    },
-    {
-      "map": "haven",
-      "ability": "paranoia",
-      "zone": "A",
-      "timing": "10-20s",
-      "n": 47,
-      "hit_site": "A",
-      "rate": 0.936,
-      "wilson95": [
-        0.828,
-        0.978
-      ],
-      "category": "flash/stun"
-    },
-    {
-      "map": "haven",
-      "ability": "dark-cover",
-      "zone": "A",
-      "timing": "0-10s",
-      "n": 38,
-      "hit_site": "A",
-      "rate": 0.947,
-      "wilson95": [
-        0.827,
-        0.985
-      ],
-      "category": "smoke/wall"
-    },
-    {
-      "map": "ascent",
-      "ability": "tailwind",
-      "zone": "B",
-      "timing": "10-20s",
-      "n": 38,
-      "hit_site": "B",
-      "rate": 0.947,
-      "wilson95": [
-        0.827,
-        0.985
-      ],
-      "category": "other"
-    },
-    {
-      "map": "lotus",
-      "ability": "haunt",
-      "zone": "C",
-      "timing": "10-20s",
-      "n": 28,
-      "hit_site": "C",
-      "rate": 0.964,
-      "wilson95": [
-        0.823,
-        0.994
-      ],
-      "category": "recon/info"
-    },
-    {
-      "map": "haven",
-      "ability": "high-gear",
-      "zone": "C",
-      "timing": "10-20s",
-      "n": 27,
-      "hit_site": "C",
-      "rate": 0.963,
-      "wilson95": [
-        0.817,
-        0.993
-      ],
-      "category": "other"
-    },
-    {
-      "map": "haven",
-      "ability": "paranoia",
-      "zone": "C",
-      "timing": "10-20s",
-      "n": 42,
-      "hit_site": "C",
-      "rate": 0.929,
-      "wilson95": [
-        0.81,
+        0.905,
         0.975
       ],
       "category": "flash/stun"
     },
     {
-      "map": "haven",
-      "ability": "relay-bolt",
-      "zone": "C",
-      "timing": "0-10s",
-      "n": 34,
-      "hit_site": "C",
-      "rate": 0.941,
-      "wilson95": [
-        0.809,
-        0.984
-      ],
-      "category": "flash/stun"
-    },
-    {
       "map": "split",
       "ability": "blast-pack",
       "zone": "A",
-      "timing": "0-10s",
-      "n": 58,
+      "timing": "10-20s",
+      "n": 98,
       "hit_site": "A",
-      "rate": 0.897,
+      "rate": 0.959,
       "wilson95": [
-        0.792,
-        0.952
+        0.9,
+        0.984
       ],
       "category": "other"
     },
     {
-      "map": "fracture",
-      "ability": "guided-salvo",
+      "map": "split",
+      "ability": "poison-cloud",
       "zone": "B",
       "timing": "10-20s",
-      "n": 23,
+      "n": 33,
       "hit_site": "B",
-      "rate": 0.957,
+      "rate": 1.0,
       "wilson95": [
-        0.79,
-        0.992
+        0.896,
+        1.0
+      ],
+      "category": "smoke/wall"
+    },
+    {
+      "map": "split",
+      "ability": "snake-bite",
+      "zone": "B",
+      "timing": "10-20s",
+      "n": 31,
+      "hit_site": "B",
+      "rate": 1.0,
+      "wilson95": [
+        0.89,
+        1.0
       ],
       "category": "other"
     },
     {
-      "map": "haven",
-      "ability": "relay-bolt",
-      "zone": "C",
-      "timing": "10-20s",
-      "n": 36,
-      "hit_site": "C",
-      "rate": 0.917,
-      "wilson95": [
-        0.782,
-        0.971
-      ],
-      "category": "flash/stun"
-    },
-    {
-      "map": "haven",
-      "ability": "shock-bolt",
+      "map": "breeze",
+      "ability": "recon-bolt",
       "zone": "A",
       "timing": "10-20s",
-      "n": 22,
+      "n": 74,
       "hit_site": "A",
-      "rate": 0.955,
+      "rate": 0.959,
       "wilson95": [
-        0.782,
-        0.992
-      ],
-      "category": "other"
-    },
-    {
-      "map": "lotus",
-      "ability": "razorvine",
-      "zone": "A",
-      "timing": "10-20s",
-      "n": 41,
-      "hit_site": "A",
-      "rate": 0.902,
-      "wilson95": [
-        0.775,
-        0.961
+        0.887,
+        0.986
       ],
       "category": "recon/info"
-    },
-    {
-      "map": "haven",
-      "ability": "dark-cover",
-      "zone": "C",
-      "timing": "10-20s",
-      "n": 103,
-      "hit_site": "C",
-      "rate": 0.854,
-      "wilson95": [
-        0.774,
-        0.91
-      ],
-      "category": "smoke/wall"
-    },
-    {
-      "map": "pearl",
-      "ability": "nebula-dissipate",
-      "zone": "B",
-      "timing": "10-20s",
-      "n": 53,
-      "hit_site": "B",
-      "rate": 0.887,
-      "wilson95": [
-        0.774,
-        0.947
-      ],
-      "category": "smoke/wall"
-    },
-    {
-      "map": "lotus",
-      "ability": "paranoia",
-      "zone": "C",
-      "timing": "10-20s",
-      "n": 47,
-      "hit_site": "C",
-      "rate": 0.894,
-      "wilson95": [
-        0.774,
-        0.954
-      ],
-      "category": "flash/stun"
-    },
-    {
-      "map": "abyss",
-      "ability": "stars",
-      "zone": "B",
-      "timing": "0-10s",
-      "n": 21,
-      "hit_site": "B",
-      "rate": 0.952,
-      "wilson95": [
-        0.773,
-        0.992
-      ],
-      "category": "other"
-    },
-    {
-      "map": "lotus",
-      "ability": "shrouded-step",
-      "zone": "C",
-      "timing": "10-20s",
-      "n": 58,
-      "hit_site": "C",
-      "rate": 0.879,
-      "wilson95": [
-        0.771,
-        0.94
-      ],
-      "category": "other"
     },
     {
       "map": "fracture",
       "ability": "sky-smoke",
       "zone": "A",
       "timing": "10-20s",
-      "n": 27,
+      "n": 133,
       "hit_site": "A",
-      "rate": 0.926,
+      "rate": 0.94,
       "wilson95": [
-        0.766,
-        0.979
+        0.886,
+        0.969
       ],
       "category": "smoke/wall"
+    },
+    {
+      "map": "abyss",
+      "ability": "blindside",
+      "zone": "B",
+      "timing": "10-20s",
+      "n": 29,
+      "hit_site": "B",
+      "rate": 1.0,
+      "wilson95": [
+        0.883,
+        1.0
+      ],
+      "category": "flash/stun"
+    },
+    {
+      "map": "haven",
+      "ability": "dark-cover",
+      "zone": "A",
+      "timing": "10-20s",
+      "n": 295,
+      "hit_site": "A",
+      "rate": 0.912,
+      "wilson95": [
+        0.874,
+        0.939
+      ],
+      "category": "smoke/wall"
+    },
+    {
+      "map": "haven",
+      "ability": "recon-bolt",
+      "zone": "A",
+      "timing": "10-20s",
+      "n": 62,
+      "hit_site": "A",
+      "rate": 0.952,
+      "wilson95": [
+        0.867,
+        0.983
+      ],
+      "category": "recon/info"
+    },
+    {
+      "map": "icebox",
+      "ability": "lockdown",
+      "zone": "A",
+      "timing": "10-20s",
+      "n": 25,
+      "hit_site": "A",
+      "rate": 1.0,
+      "wilson95": [
+        0.867,
+        1.0
+      ],
+      "category": "other"
+    },
+    {
+      "map": "sunset",
+      "ability": "paranoia",
+      "zone": "B",
+      "timing": "10-20s",
+      "n": 82,
+      "hit_site": "B",
+      "rate": 0.939,
+      "wilson95": [
+        0.865,
+        0.974
+      ],
+      "category": "flash/stun"
+    },
+    {
+      "map": "split",
+      "ability": "fakeout",
+      "zone": "A",
+      "timing": "10-20s",
+      "n": 49,
+      "hit_site": "A",
+      "rate": 0.959,
+      "wilson95": [
+        0.863,
+        0.989
+      ],
+      "category": "other"
+    },
+    {
+      "map": "split",
+      "ability": "cloudburst",
+      "zone": "B",
+      "timing": "10-20s",
+      "n": 24,
+      "hit_site": "B",
+      "rate": 1.0,
+      "wilson95": [
+        0.862,
+        1.0
+      ],
+      "category": "smoke/wall"
+    },
+    {
+      "map": "sunset",
+      "ability": "flashpoint",
+      "zone": "B",
+      "timing": "10-20s",
+      "n": 79,
+      "hit_site": "B",
+      "rate": 0.937,
+      "wilson95": [
+        0.86,
+        0.973
+      ],
+      "category": "flash/stun"
+    },
+    {
+      "map": "abyss",
+      "ability": "recon-bolt",
+      "zone": "B",
+      "timing": "10-20s",
+      "n": 69,
+      "hit_site": "B",
+      "rate": 0.942,
+      "wilson95": [
+        0.86,
+        0.977
+      ],
+      "category": "recon/info"
+    },
+    {
+      "map": "haven",
+      "ability": "nanoswarm",
+      "zone": "C",
+      "timing": "0-10s",
+      "n": 69,
+      "hit_site": "C",
+      "rate": 0.942,
+      "wilson95": [
+        0.86,
+        0.977
+      ],
+      "category": "recon/info"
+    },
+    {
+      "map": "split",
+      "ability": "seize",
+      "zone": "A",
+      "timing": "10-20s",
+      "n": 36,
+      "hit_site": "A",
+      "rate": 0.972,
+      "wilson95": [
+        0.858,
+        0.995
+      ],
+      "category": "other"
+    },
+    {
+      "map": "split",
+      "ability": "paranoia",
+      "zone": "A",
+      "timing": "10-20s",
+      "n": 77,
+      "hit_site": "A",
+      "rate": 0.935,
+      "wilson95": [
+        0.857,
+        0.972
+      ],
+      "category": "flash/stun"
+    },
+    {
+      "map": "sunset",
+      "ability": "seize",
+      "zone": "B",
+      "timing": "10-20s",
+      "n": 23,
+      "hit_site": "B",
+      "rate": 1.0,
+      "wilson95": [
+        0.857,
+        1.0
+      ],
+      "category": "other"
+    },
+    {
+      "map": "haven",
+      "ability": "gatecrash",
+      "zone": "A",
+      "timing": "10-20s",
+      "n": 45,
+      "hit_site": "A",
+      "rate": 0.956,
+      "wilson95": [
+        0.852,
+        0.988
+      ],
+      "category": "other"
+    },
+    {
+      "map": "haven",
+      "ability": "flashpoint",
+      "zone": "C",
+      "timing": "10-20s",
+      "n": 125,
+      "hit_site": "C",
+      "rate": 0.912,
+      "wilson95": [
+        0.849,
+        0.95
+      ],
+      "category": "flash/stun"
+    },
+    {
+      "map": "sunset",
+      "ability": "relay-bolt",
+      "zone": "B",
+      "timing": "10-20s",
+      "n": 70,
+      "hit_site": "B",
+      "rate": 0.929,
+      "wilson95": [
+        0.843,
+        0.969
+      ],
+      "category": "flash/stun"
+    },
+    {
+      "map": "split",
+      "ability": "shrouded-step",
+      "zone": "A",
+      "timing": "10-20s",
+      "n": 61,
+      "hit_site": "A",
+      "rate": 0.934,
+      "wilson95": [
+        0.843,
+        0.974
+      ],
+      "category": "other"
+    },
+    {
+      "map": "haven",
+      "ability": "paranoia",
+      "zone": "C",
+      "timing": "10-20s",
+      "n": 150,
+      "hit_site": "C",
+      "rate": 0.9,
+      "wilson95": [
+        0.842,
+        0.938
+      ],
+      "category": "flash/stun"
+    },
+    {
+      "map": "haven",
+      "ability": "high-gear",
+      "zone": "C",
+      "timing": "10-20s",
+      "n": 102,
+      "hit_site": "C",
+      "rate": 0.912,
+      "wilson95": [
+        0.841,
+        0.953
+      ],
+      "category": "other"
     }
   ],
   "operator_pivot": {
     "subset": "held-out planted rounds, attacker Operator kill <=40s with position",
-    "n": 37,
-    "zone_predicts_hit": 22,
-    "acc": 0.595,
-    "baseline_acc_same_subset": 0.541
+    "n": 158,
+    "zone_predicts_hit": 97,
+    "acc": 0.614,
+    "baseline_acc_same_subset": 0.519
   },
   "cloud9_self_scout": {
     "attacker_rounds_planted": 518,
     "with_tell": 517,
-    "dominant_tell_equals_hit": 240,
-    "readable_rate": 0.464
+    "dominant_tell_equals_hit": 239,
+    "readable_rate": 0.462
   },
   "per_map": {
     "abyss": {
-      "rounds": 308,
-      "games": 14,
-      "planted": 244,
-      "test_n": 79,
-      "test_acc": 0.684,
-      "test_base_acc": 0.62,
+      "rounds": 1149,
+      "games": 58,
+      "planted": 851,
+      "test_n": 250,
+      "test_acc": 0.636,
+      "test_base_acc": 0.54,
       "sites": [
         "A",
         "B"
       ],
       "centroids_norm": [
         [
-          0.905,
-          0.855
+          0.902,
+          0.841
         ],
         [
-          0.038,
-          0.633
+          0.046,
+          0.535
         ]
       ]
     },
     "ascent": {
-      "rounds": 1178,
-      "games": 61,
-      "planted": 717,
-      "test_n": 154,
-      "test_acc": 0.662,
-      "test_base_acc": 0.506,
+      "rounds": 3843,
+      "games": 208,
+      "planted": 2404,
+      "test_n": 781,
+      "test_acc": 0.647,
+      "test_base_acc": 0.542,
       "sites": [
         "A",
         "B"
       ],
       "centroids_norm": [
         [
-          0.875,
-          0.799
+          0.891,
+          0.791
         ],
         [
           0.034,
-          0.679
+          0.69
         ]
       ]
     },
     "bind": {
-      "rounds": 653,
-      "games": 34,
-      "planted": 415,
-      "test_n": 109,
-      "test_acc": 0.642,
-      "test_base_acc": 0.56,
+      "rounds": 2860,
+      "games": 144,
+      "planted": 1818,
+      "test_n": 520,
+      "test_acc": 0.677,
+      "test_base_acc": 0.585,
       "sites": [
         "A",
         "B"
       ],
       "centroids_norm": [
         [
-          0.21,
-          0.86
+          0.889,
+          0.879
         ],
         [
-          0.575,
-          0.058
+          0.935,
+          0.23
         ]
       ]
     },
     "breeze": {
-      "rounds": 309,
-      "games": 17,
-      "planted": 194,
-      "test_n": 69,
-      "test_acc": 0.841,
-      "test_base_acc": 0.58,
-      "sites": [
-        "A",
-        "B"
-      ],
-      "centroids_norm": [
-        [
-          0.037,
-          0.95
-        ],
-        [
-          0.765,
-          0.034
-        ]
-      ]
-    },
-    "corrode": {
-      "rounds": 463,
-      "games": 25,
-      "planted": 297,
-      "test_n": 62,
-      "test_acc": 0.661,
-      "test_base_acc": 0.435,
-      "sites": [
-        "A",
-        "B"
-      ],
-      "centroids_norm": [
-        [
-          0.897,
-          0.087
-        ],
-        [
-          0.057,
-          0.598
-        ]
-      ]
-    },
-    "fracture": {
-      "rounds": 461,
-      "games": 26,
-      "planted": 307,
-      "test_n": 68,
-      "test_acc": 0.706,
+      "rounds": 1620,
+      "games": 83,
+      "planted": 1123,
+      "test_n": 333,
+      "test_acc": 0.688,
       "test_base_acc": 0.559,
       "sites": [
         "A",
@@ -2003,22 +1980,66 @@
       ],
       "centroids_norm": [
         [
-          0.624,
+          0.042,
+          0.953
+        ],
+        [
+          0.744,
+          0.039
+        ]
+      ]
+    },
+    "corrode": {
+      "rounds": 1806,
+      "games": 89,
+      "planted": 1238,
+      "test_n": 391,
+      "test_acc": 0.624,
+      "test_base_acc": 0.496,
+      "sites": [
+        "A",
+        "B"
+      ],
+      "centroids_norm": [
+        [
+          0.897,
+          0.105
+        ],
+        [
+          0.055,
+          0.583
+        ]
+      ]
+    },
+    "fracture": {
+      "rounds": 1882,
+      "games": 103,
+      "planted": 1282,
+      "test_n": 287,
+      "test_acc": 0.735,
+      "test_base_acc": 0.551,
+      "sites": [
+        "A",
+        "B"
+      ],
+      "centroids_norm": [
+        [
+          0.572,
           0.923
         ],
         [
-          0.395,
-          0.072
+          0.413,
+          0.082
         ]
       ]
     },
     "haven": {
-      "rounds": 2483,
-      "games": 121,
-      "planted": 1748,
-      "test_n": 554,
-      "test_acc": 0.54,
-      "test_base_acc": 0.422,
+      "rounds": 8623,
+      "games": 422,
+      "planted": 6065,
+      "test_n": 1733,
+      "test_acc": 0.541,
+      "test_base_acc": 0.45,
       "sites": [
         "A",
         "B",
@@ -2027,47 +2048,47 @@
       "centroids_norm": [
         [
           0.919,
-          0.608
+          0.606
         ],
         [
-          0.495,
-          0.775
+          0.498,
+          0.779
         ],
         [
-          0.096,
-          0.704
+          0.104,
+          0.699
         ]
       ]
     },
     "icebox": {
-      "rounds": 707,
-      "games": 34,
-      "planted": 462,
-      "test_n": 142,
-      "test_acc": 0.676,
-      "test_base_acc": 0.556,
+      "rounds": 2506,
+      "games": 124,
+      "planted": 1608,
+      "test_n": 351,
+      "test_acc": 0.692,
+      "test_base_acc": 0.541,
       "sites": [
         "A",
         "B"
       ],
       "centroids_norm": [
         [
-          0.097,
-          0.709
+          0.092,
+          0.707
         ],
         [
           0.947,
-          0.074
+          0.08
         ]
       ]
     },
     "lotus": {
-      "rounds": 2403,
-      "games": 119,
-      "planted": 1700,
-      "test_n": 491,
-      "test_acc": 0.515,
-      "test_base_acc": 0.399,
+      "rounds": 7034,
+      "games": 348,
+      "planted": 4970,
+      "test_n": 1452,
+      "test_acc": 0.501,
+      "test_base_acc": 0.417,
       "sites": [
         "A",
         "B",
@@ -2075,60 +2096,60 @@
       ],
       "centroids_norm": [
         [
-          0.603,
+          0.608,
           0.957
         ],
         [
-          0.297,
-          0.472
+          0.298,
+          0.475
         ],
         [
-          0.158,
-          0.051
+          0.152,
+          0.053
         ]
       ]
     },
     "pearl": {
-      "rounds": 1048,
-      "games": 53,
-      "planted": 708,
-      "test_n": 237,
-      "test_acc": 0.675,
-      "test_base_acc": 0.536,
+      "rounds": 3738,
+      "games": 185,
+      "planted": 2564,
+      "test_n": 619,
+      "test_acc": 0.669,
+      "test_base_acc": 0.54,
       "sites": [
         "A",
         "B"
       ],
       "centroids_norm": [
         [
-          0.629,
+          0.616,
           0.892
         ],
         [
-          0.272,
-          0.027
+          0.274,
+          0.028
         ]
       ]
     },
     "split": {
-      "rounds": 1379,
-      "games": 66,
-      "planted": 953,
-      "test_n": 353,
-      "test_acc": 0.722,
-      "test_base_acc": 0.603,
+      "rounds": 4822,
+      "games": 240,
+      "planted": 3165,
+      "test_n": 879,
+      "test_acc": 0.655,
+      "test_base_acc": 0.513,
       "sites": [
         "A",
         "B"
       ],
       "centroids_norm": [
         [
-          0.93,
-          0.279
+          0.929,
+          0.261
         ],
         [
-          0.026,
-          0.488
+          0.028,
+          0.479
         ]
       ]
     },
@@ -2136,138 +2157,138 @@
       "rounds": 65,
       "games": 3,
       "planted": 48,
-      "test_n": 20,
-      "test_acc": 0.55,
-      "test_base_acc": 0.45,
+      "test_n": 16,
+      "test_acc": 0.75,
+      "test_base_acc": 0.562,
       "sites": [
         "A",
         "B"
       ],
       "centroids_norm": [
         [
-          0.227,
-          0.937
+          0.256,
+          0.925
         ],
         [
-          0.932,
-          0.095
+          0.841,
+          0.091
         ]
       ]
     },
     "sunset": {
-      "rounds": 695,
-      "games": 34,
-      "planted": 475,
-      "test_n": 139,
-      "test_acc": 0.676,
-      "test_base_acc": 0.518,
+      "rounds": 2850,
+      "games": 141,
+      "planted": 1949,
+      "test_n": 661,
+      "test_acc": 0.673,
+      "test_base_acc": 0.533,
       "sites": [
         "A",
         "B"
       ],
       "centroids_norm": [
         [
-          0.754,
-          0.917
+          0.781,
+          0.916
         ],
         [
-          0.214,
-          0.104
+          0.215,
+          0.105
         ]
       ]
     }
   },
   "variants": {
     "all_map_pattern": {
-      "n": 2477,
-      "acc": 0.5692,
+      "n": 8273,
+      "acc": 0.5502,
       "wilson95": [
-        0.55,
-        0.589
+        0.539,
+        0.561
       ],
-      "baseline_acc": 0.4937,
-      "lift_pp": 7.55,
+      "baseline_acc": 0.4981,
+      "lift_pp": 5.21,
       "lift_bootstrap95_pp": [
-        4.51,
-        10.43
+        3.55,
+        6.93
       ]
     },
     "per_map_pattern": {
-      "n": 2477,
-      "acc": 0.6221,
+      "n": 8273,
+      "acc": 0.6109,
       "wilson95": [
-        0.603,
-        0.641
+        0.6,
+        0.621
       ],
-      "baseline_acc": 0.4937,
-      "lift_pp": 12.84,
+      "baseline_acc": 0.4981,
+      "lift_pp": 11.28,
       "lift_bootstrap95_pp": [
-        10.21,
-        15.37
+        9.88,
+        12.79
       ]
     },
     "per_map_first_cast_site": {
-      "n": 2477,
-      "acc": 0.5575,
+      "n": 8273,
+      "acc": 0.5621,
       "wilson95": [
-        0.538,
-        0.577
+        0.551,
+        0.573
       ],
-      "baseline_acc": 0.4937,
-      "lift_pp": 6.38,
+      "baseline_acc": 0.4981,
+      "lift_pp": 6.39,
       "lift_bootstrap95_pp": [
-        3.56,
-        8.89
+        5.04,
+        7.85
       ]
     },
     "per_map_dominant_site": {
-      "n": 2477,
-      "acc": 0.6237,
+      "n": 8273,
+      "acc": 0.6098,
       "wilson95": [
-        0.604,
-        0.643
+        0.599,
+        0.62
       ],
-      "baseline_acc": 0.4937,
-      "lift_pp": 13.0,
+      "baseline_acc": 0.4981,
+      "lift_pp": 11.17,
       "lift_bootstrap95_pp": [
-        10.39,
-        15.56
+        9.76,
+        12.61
       ]
     },
     "per_map_pattern_0_10s": {
-      "n": 2477,
-      "acc": 0.5906,
+      "n": 8273,
+      "acc": 0.5744,
       "wilson95": [
-        0.571,
-        0.61
+        0.564,
+        0.585
       ],
-      "baseline_acc": 0.4937,
-      "lift_pp": 9.69,
+      "baseline_acc": 0.4981,
+      "lift_pp": 7.63,
       "lift_bootstrap95_pp": [
-        7.07,
-        12.3
+        6.2,
+        9.08
       ]
     },
     "per_map_pattern_recon_smoke": {
-      "n": 2477,
-      "acc": 0.6072,
+      "n": 8273,
+      "acc": 0.5983,
       "wilson95": [
         0.588,
-        0.626
+        0.609
       ],
-      "baseline_acc": 0.4937,
-      "lift_pp": 11.34,
+      "baseline_acc": 0.4981,
+      "lift_pp": 10.02,
       "lift_bootstrap95_pp": [
-        8.36,
-        14.16
+        8.49,
+        11.67
       ]
     }
   },
   "temporal": {
     "meta": {
-      "rounds_total": 12152,
-      "series_total": 240,
-      "games_total": 607,
+      "rounds_total": 42798,
+      "series_total": 857,
+      "games_total": 2148,
       "maps": [
         "abyss",
         "ascent",
@@ -2283,232 +2304,232 @@
         "summit",
         "sunset"
       ],
-      "planted_rounds": 8268,
-      "train_series": 168,
-      "test_series": 72,
+      "planted_rounds": 29085,
+      "train_series": 600,
+      "test_series": 257,
       "split": "temporal by series: train earliest 70%, test latest 30%",
       "tell_window_s": 20.0,
       "label": "plant site (raw feed label if present, else train-fitted plant cluster)"
     },
     "held_out": {
       "all_planted": {
-        "n": 2402,
-        "correct": 1456,
-        "acc": 0.6062,
+        "n": 8635,
+        "correct": 5297,
+        "acc": 0.6134,
         "wilson95": [
-          0.586,
-          0.626
+          0.603,
+          0.624
         ],
-        "baseline_correct": 1123,
-        "baseline_acc": 0.4675,
-        "lift_pp": 13.86
+        "baseline_correct": 4187,
+        "baseline_acc": 0.4849,
+        "lift_pp": 12.85
       },
       "with_tell": {
-        "n": 2358,
-        "correct": 1436,
-        "acc": 0.609,
+        "n": 8508,
+        "correct": 5234,
+        "acc": 0.6152,
         "wilson95": [
-          0.589,
-          0.628
+          0.605,
+          0.625
         ],
-        "baseline_correct": 1103,
-        "baseline_acc": 0.4678,
-        "lift_pp": 14.12
+        "baseline_correct": 4114,
+        "baseline_acc": 0.4835,
+        "lift_pp": 13.16
       },
       "strong_tell": {
-        "n": 2008,
-        "correct": 1229,
-        "acc": 0.6121,
+        "n": 7201,
+        "correct": 4516,
+        "acc": 0.6271,
         "wilson95": [
-          0.591,
-          0.633
+          0.616,
+          0.638
         ],
-        "baseline_correct": 940,
-        "baseline_acc": 0.4681,
-        "lift_pp": 14.39
+        "baseline_correct": 3476,
+        "baseline_acc": 0.4827,
+        "lift_pp": 14.44
       },
       "lift_bootstrap95_pp": [
-        11.22,
-        16.55
+        11.58,
+        14.18
       ],
-      "log_loss": 0.7778,
+      "log_loss": 0.7555,
       "by_plant_time": {
         "plant<35s": {
-          "n": 659,
-          "correct": 528,
-          "acc": 0.8012,
+          "n": 2448,
+          "correct": 2022,
+          "acc": 0.826,
           "wilson95": [
-            0.769,
-            0.83
+            0.81,
+            0.84
           ],
-          "baseline_correct": 339,
-          "baseline_acc": 0.5144,
-          "lift_pp": 28.68
+          "baseline_correct": 1266,
+          "baseline_acc": 0.5172,
+          "lift_pp": 30.88
         },
         "plant35-60s": {
-          "n": 819,
-          "correct": 462,
-          "acc": 0.5641,
+          "n": 2898,
+          "correct": 1651,
+          "acc": 0.5697,
           "wilson95": [
-            0.53,
-            0.598
+            0.552,
+            0.588
           ],
-          "baseline_correct": 379,
-          "baseline_acc": 0.4628,
-          "lift_pp": 10.13
+          "baseline_correct": 1376,
+          "baseline_acc": 0.4748,
+          "lift_pp": 9.49
         },
         "plant>=60s": {
-          "n": 924,
-          "correct": 466,
-          "acc": 0.5043,
+          "n": 3289,
+          "correct": 1624,
+          "acc": 0.4938,
           "wilson95": [
-            0.472,
-            0.536
+            0.477,
+            0.511
           ],
-          "baseline_correct": 405,
-          "baseline_acc": 0.4383,
-          "lift_pp": 6.6
+          "baseline_correct": 1545,
+          "baseline_acc": 0.4697,
+          "lift_pp": 2.4
         }
       },
       "by_round_phase": {
         "pistol_rounds_1_13": {
-          "n": 248,
-          "correct": 154,
-          "acc": 0.621,
+          "n": 862,
+          "correct": 576,
+          "acc": 0.6682,
           "wilson95": [
-            0.559,
-            0.679
+            0.636,
+            0.699
           ],
-          "baseline_correct": 114,
-          "baseline_acc": 0.4597,
-          "lift_pp": 16.13
+          "baseline_correct": 417,
+          "baseline_acc": 0.4838,
+          "lift_pp": 18.45
         },
         "first_half_non_pistol": {
-          "n": 1268,
-          "correct": 746,
-          "acc": 0.5883,
+          "n": 4650,
+          "correct": 2823,
+          "acc": 0.6071,
           "wilson95": [
-            0.561,
-            0.615
+            0.593,
+            0.621
           ],
-          "baseline_correct": 595,
-          "baseline_acc": 0.4692,
-          "lift_pp": 11.91
+          "baseline_correct": 2243,
+          "baseline_acc": 0.4824,
+          "lift_pp": 12.47
         },
         "second_half_non_pistol": {
-          "n": 860,
-          "correct": 543,
-          "acc": 0.6314,
+          "n": 2943,
+          "correct": 1803,
+          "acc": 0.6126,
           "wilson95": [
-            0.599,
-            0.663
+            0.595,
+            0.63
           ],
-          "baseline_correct": 403,
-          "baseline_acc": 0.4686,
-          "lift_pp": 16.28
+          "baseline_correct": 1448,
+          "baseline_acc": 0.492,
+          "lift_pp": 12.06
         },
         "overtime_25_plus": {
-          "n": 26,
-          "correct": 13,
-          "acc": 0.5,
+          "n": 180,
+          "correct": 95,
+          "acc": 0.5278,
           "wilson95": [
-            0.321,
-            0.679
+            0.455,
+            0.599
           ],
-          "baseline_correct": 11,
-          "baseline_acc": 0.4231,
-          "lift_pp": 7.69
+          "baseline_correct": 79,
+          "baseline_acc": 0.4389,
+          "lift_pp": 8.89
         }
       },
       "by_operator": {
         "attacker_operator_present": {
-          "n": 215,
-          "correct": 133,
-          "acc": 0.6186,
+          "n": 681,
+          "correct": 394,
+          "acc": 0.5786,
           "wilson95": [
-            0.552,
-            0.681
+            0.541,
+            0.615
           ],
-          "baseline_correct": 100,
-          "baseline_acc": 0.4651,
-          "lift_pp": 15.35
+          "baseline_correct": 330,
+          "baseline_acc": 0.4846,
+          "lift_pp": 9.4
         },
         "no_attacker_operator": {
-          "n": 2187,
-          "correct": 1323,
-          "acc": 0.6049,
+          "n": 7954,
+          "correct": 4903,
+          "acc": 0.6164,
           "wilson95": [
-            0.584,
-            0.625
+            0.606,
+            0.627
           ],
-          "baseline_correct": 1023,
-          "baseline_acc": 0.4678,
-          "lift_pp": 13.72
+          "baseline_correct": 3857,
+          "baseline_acc": 0.4849,
+          "lift_pp": 13.15
         }
       },
       "calibration": [
         {
           "bin": "0.30-0.45",
-          "mean_promised": 0.425,
-          "actual_rate": 0.424,
-          "n": 806
+          "mean_promised": 0.428,
+          "actual_rate": 0.408,
+          "n": 2348
         },
         {
           "bin": "0.45-0.55",
-          "mean_promised": 0.501,
-          "actual_rate": 0.544,
-          "n": 217
+          "mean_promised": 0.509,
+          "actual_rate": 0.533,
+          "n": 994
         },
         {
           "bin": "0.55-0.65",
-          "mean_promised": 0.596,
-          "actual_rate": 0.627,
-          "n": 351
+          "mean_promised": 0.621,
+          "actual_rate": 0.606,
+          "n": 1336
         },
         {
           "bin": "0.65-0.75",
-          "mean_promised": 0.698,
-          "actual_rate": 0.692,
-          "n": 484
+          "mean_promised": 0.702,
+          "actual_rate": 0.73,
+          "n": 1709
         },
         {
           "bin": "0.75-1.00",
-          "mean_promised": 0.823,
-          "actual_rate": 0.811,
-          "n": 544
+          "mean_promised": 0.795,
+          "actual_rate": 0.779,
+          "n": 2248
         }
       ]
     }
   },
   "synthetic": false,
   "diagnostics": {
-    "rounds": 12152,
-    "rounds_attacker_team_known": 12152,
-    "rounds_with_plant_pos": 8268,
+    "rounds": 42798,
+    "rounds_attacker_team_known": 42798,
+    "rounds_with_plant_pos": 29085,
     "rounds_with_plant_raw_label": 0,
     "plant_raw_labels": {},
-    "casts_0_20s": 133023,
+    "casts_0_20s": 468791,
     "casts_by_side": {
-      "defender": 56676,
-      "attacker": 76347
+      "defender": 199616,
+      "attacker": 269175
     },
-    "casts_with_pos": 133023,
-    "casts_attacker_with_pos": 76347,
-    "rounds_attacker_operator": 659,
-    "rounds_first_op_kill": 368,
+    "casts_with_pos": 468791,
+    "casts_attacker_with_pos": 269175,
+    "rounds_attacker_operator": 2335,
+    "rounds_first_op_kill": 1292,
     "rounds_by_map": {
-      "haven": 2483,
-      "lotus": 2403,
-      "split": 1379,
-      "ascent": 1178,
-      "pearl": 1048,
-      "icebox": 707,
-      "sunset": 695,
-      "bind": 653,
-      "corrode": 463,
-      "fracture": 461,
-      "breeze": 309,
-      "abyss": 308,
+      "haven": 8623,
+      "lotus": 7034,
+      "split": 4822,
+      "ascent": 3843,
+      "pearl": 3738,
+      "bind": 2860,
+      "sunset": 2850,
+      "icebox": 2506,
+      "fracture": 1882,
+      "corrode": 1806,
+      "breeze": 1620,
+      "abyss": 1149,
       "summit": 65
     }
   },
@@ -2526,20 +2547,20 @@
       10
     ],
     "lift_pp_by_seed": [
-      9.6,
-      13.03,
-      10.56,
-      10.93,
-      11.05,
-      12.25,
+      12.52,
+      13.04,
       12.84,
-      11.31,
-      13.93,
-      10.54
+      12.24,
+      12.37,
+      12.16,
+      11.28,
+      12.86,
+      12.34,
+      11.62
     ],
-    "lift_pp_mean": 11.6,
-    "lift_pp_min": 9.6,
-    "lift_pp_max": 13.93,
-    "acc_mean": 0.6065
+    "lift_pp_mean": 12.33,
+    "lift_pp_min": 11.28,
+    "lift_pp_max": 13.04,
+    "acc_mean": 0.615
   }
 }

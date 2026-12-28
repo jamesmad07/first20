@@ -72,7 +72,7 @@ def main():
     cal_n = sum(c["n"] for c in h["calibration"])
     check("calibration bins sum to headline n", cal_n == h["all_planted"]["n"])
     worst = max(abs(c["mean_promised"] - c["actual_rate"]) for c in h["calibration"])
-    check("calibration within 3.6pp in every bin", worst <= 0.036, f"worst {worst:.3f}")
+    check("calibration within 1.5pp in every bin", worst <= 0.015, f"worst {worst:.3f}")
 
     check("per-map rounds sum", sum(v["rounds"] for v in d["per_map"].values())
           == m["rounds_total"])
@@ -86,7 +86,7 @@ def main():
     check("label coverage 68.0%", close(m["planted_rounds"] / m["rounds_total"],
           0.680, 0.001), f"{m['planted_rounds']}/{m['rounds_total']}")
     check("train+test series", m["train_series"] + m["test_series"]
-          == m["series_total"] == 240)
+          == m["series_total"] == 857)
 
     bad = [p for p in d["patterns"] if sum(p["dist"].values()) != p["n"]]
     check("every pattern dist sums to its n", not bad, f"{len(d['patterns'])} patterns")
@@ -94,7 +94,7 @@ def main():
     check("train patterns + test = planted", train_planted + h["all_planted"]["n"]
           == m["planted_rounds"], f"{train_planted} + {h['all_planted']['n']}")
 
-    for map_name, expect_a in (("haven", 0.416), ("lotus", 0.419)):
+    for map_name, expect_a in (("haven", 0.434), ("lotus", 0.402)):
         p = next(p for p in d["patterns"]
                  if p["map"] == map_name and p["pattern"] == "B-strong")
         check(f"{map_name} B-strong -> A fake rate",
@@ -125,8 +125,8 @@ def main():
     check("anchor distances 8-24 m", 8 <= min(dists) and max(dists) <= 24,
           f"{min(dists):.1f}-{max(dists):.1f} m")
 
-    for token in ("62.2%", "49.4%", "+12.8 pp", "60.6%", "+29.9 pp",
-                  "12,152", "2,477"):
+    for token in ("61.1%", "49.8%", "+11.3 pp", "61.3%", "+30.8 pp",
+                  "42,798", "8,273", "857"):
         check(f"README carries {token}", token in readme)
 
     print()
