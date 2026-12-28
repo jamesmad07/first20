@@ -1,4 +1,4 @@
-# FIRST20 — STATUS (2026-12-28, submit-ready except video upload + Devpost submit)
+# FIRST20 — STATUS (2026-12-28, SUBMITTED — editable until 13 Jan 2027 02:00 WIB)
 
 ## Verified results (re-run from raw GRID feeds 2026-12-28, 240 series)
 - Independent re-run reproduced every point estimate from the previous
@@ -59,24 +59,45 @@ Details in internal docs/COMPETITORS.md (not in public repo).
 - Public repo + GitHub Pages demo (see README), submission draft
   (docs/SUBMISSION-DRAFT.md), demo video file (see VIDEO-PLAN.md).
 
-## Remaining (exact, toward submit ≤3 Jan)
-1. Upload demo video to YouTube **public** ≤3 min (Kamala Clips),
-   paste link into Devpost + README. Video file is built locally;
-   upload is a human/account step.
-2. Submit on Devpost from kantor-muse, Category 1, with draft text.
-3. Optional if time: full-corpus 857-series run. Local data has only
-   240 series (1.8 GB); remaining ~617 series ≈ +4.6 GB download and
-   parse measured 15m12s for 240 series on this VM → ~54 min parse.
-   Expect lift near multi-seed mean +11.6 pp. Re-run:
-   sparse-checkout full val/ + supplements (sibling clone), then
-   `python3 pipeline/first20.py --limit-series 0 --jobs 4 --cache
-   /tmp/first20-full.pkl`, update README/UI numbers, re-record video
-   numbers if they move. Buy-type filter still needs economy fields
-   parsed from feeds (not in current features); round-phase and
-   Operator strata cover part of that question honestly.
+## Submitted (2026-12-28)
+- Devpost: https://devpost.com/software/first20-early-utility-tell-reader
+  (Category 1, published 2026-12-27 evening ET; headline 62.2% vs
+  49.4%, lift +12.8 pp — verified live on the public page).
+- Demo video public: https://youtu.be/m1bA26sNxik
+- Demo: https://jamesmad07.github.io/first20/ (HTTP 200, data.json
+  serves the same 240-series aggregates).
+
+## Post-submit hardening (2026-12-28, this pass)
+- `pipeline/verify_claims.py`: independent recompute of every headline
+  number from ui/data.json counts (Wilson, lift, strata/calibration/
+  per-map sums, fake-tell rates, multi-seed) — all pass. Caught one
+  wording overclaim: calibration worst bin is 3.5 pp, not "within
+  3 pp"; corrected in README/draft.
+- UI: "When to trust" plant-time card promoted above the fold,
+  per-map held-out table (all 13 maps, lift + n), Devpost/video/repo
+  links, and an n≥30 minimum for a stack call (Summit B-strong 8/9
+  previously triggered "stack 3" on n=9).
+- README: dominant-site-only variant (62.4%, +13.0 pp) now in the
+  table with why the pattern model stays headline (pre-registered,
+  powers weak/strong call; +0.2 pp = 4 rounds is noise).
+
+## Remaining (exact)
+1. Optional full-corpus 857-series run — the one parity gap vs
+   full-corpus competitors (856 series / ~40k rounds). BLOCKED on
+   explicit permission to process the GRID starter clone (runtime
+   execution-risk check on that tree); do not run pipeline/git inside
+   it until Suzuki approves. If approved: sparse-checkout full val/ +
+   supplements in the sibling clone (~+4.6 GB), parse est. ~54 min at
+   the measured 240-series rate, then update README/UI/Devpost/video
+   numbers only if they move, re-run verify_claims.py.
+2. Buy-type strata still need economy fields parsed (not in current
+   features); round-phase + Operator strata cover part honestly.
+3. Before deadline: final parent check that Devpost text matches any
+   pushed numbers; no other account edits needed.
 
 ## Honest odds (2026-12-28)
-Category 1 cash prize (winner $6,000 / runner-up $2,000): **3–6%**
-once video + submission are in (unchanged: calibration/temporal/
-calibration-curve close the rigor gap vs SHIFT, but breadth leaders
-remain ahead). Category win <1%.
+Category 1 cash prize (winner $6,000 / runner-up $2,000): **3–5%**
+(submission + video are in; new full-corpus entrants — Sightline
+variants at 856 series / 1,983 maps — widen the breadth gap, partly
+offset by the trust-card/per-map/verifier hardening). Category win
+<1%. Full-corpus run + refreshed video would restore ~4–6%.

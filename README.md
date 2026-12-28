@@ -3,6 +3,8 @@
 **Cloud9 × JetBrains Sky's The Limit 2026 · Category 1 (VALORANT scouting)**
 
 **Live demo:** https://jamesmad07.github.io/first20/ · **Repo:** https://github.com/jamesmad07/first20
+· **Devpost:** https://devpost.com/software/first20-early-utility-tell-reader
+· **Demo video:** https://youtu.be/m1bA26sNxik
 
 One coach question, answered visually in 10 seconds:
 
@@ -30,6 +32,7 @@ unaffected, anti-strat directions would have been wrong, now fixed.
 | **Per-map tell pattern (headline)** | **62.2%** | 60.3–64.1% | 49.4% | **+12.8 pp** |
 | Strong-tell subset (n=2,112) | 64.4% | 62.4–66.5% | 50.0% | +14.5 pp |
 | Temporal split (train earlier, test later, n=2,402) | 60.6% | 58.6–62.6% | 46.8% | +13.9 pp |
+| Dominant cast site only (no strength) | 62.4% | — | 49.4% | +13.0 pp |
 | Pooled all-map pattern | 56.9% | — | 49.4% | +7.6 pp |
 | First-cast site only | 55.8% | — | 49.4% | +6.4 pp |
 | 0–10s window only | 59.1% | — | 49.4% | +9.7 pp |
@@ -39,7 +42,11 @@ unaffected, anti-strat directions would have been wrong, now fixed.
 Lift bootstrap 95% (resampling whole test series): **[+10.2, +15.4] pp**
 headline, **[+11.2, +16.6] pp** temporal — both exclude 0. Across
 split seeds 1–10 headline lift averaged **+11.6 pp** (range +9.6 to
-+13.9). Probability calibration (promised → happened): 41.7%→43.9%
++13.9). The dominant-site-only variant edges the headline by 0.2 pp
+(4 test rounds); the pattern model stays the headline because it was
+the pre-registered question and it powers the weak/strong coach call —
+reported here so the choice is not cherry-picking. Probability
+calibration (promised → happened, worst bin off by 3.5 pp): 41.7%→43.9%
 (n=690), 51.8%→52.1% (n=213), 60.4%→57.4% (n=378), 70.3%→70.6%
 (n=705), 80.4%→83.9% (n=491).
 
@@ -105,8 +112,10 @@ types are JSON-parsed), because the uncompressed corpus is ~160 GB.
 
 UI development without data: `python3 pipeline/first20.py --synthetic-demo`
 writes clearly-labelled synthetic aggregates; the UI shows a warning
-banner whenever synthetic data is loaded. Tests:
-`python3 pipeline/test_first20.py`.
+banner whenever synthetic data is loaded. Tests: `python3 pipeline/test_first20.py`. Claim audit:
+`python3 pipeline/verify_claims.py` recomputes every headline number
+above from the counts in `ui/data.json` (aggregates only, no raw GRID
+data) and fails loudly on any mismatch.
 
 ## Method
 
@@ -162,5 +171,6 @@ the IDE; it stays outside this repo.
 
 ## Status
 
-See [STATUS.md](STATUS.md) for build state, measured results, and what
-remains before submission.
+Submitted on Devpost (Category 1) with public demo video; editable
+until the deadline, 13 Jan 2027 02:00 WIB. See [STATUS.md](STATUS.md)
+for build state and what remains.

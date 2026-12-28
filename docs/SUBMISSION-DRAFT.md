@@ -1,7 +1,8 @@
 # Devpost submission draft — FIRST20 (Category 1) — copy-paste ready
 
 Account: kantor-muse · Category: 1 (VAL/GC) VALORANT Tactical Scouting
-Internal target: submit ≤3 Jan 2027 (official deadline 13 Jan 02:00 WIB)
+SUBMITTED 2026-12-28 (editable until official deadline 13 Jan 2027 02:00 WIB)
+Live: https://devpost.com/software/first20-early-utility-tell-reader
 
 ## Project name
 FIRST20 — Early-Utility Tell Reader
@@ -12,7 +13,7 @@ From utility cast in the first 20 seconds, which site will they hit — and how 
 ## Links
 - Working demo: https://jamesmad07.github.io/first20/
 - Code repository: https://github.com/jamesmad07/first20
-- Demo video (YouTube, public, ≤3 min): [PASTE AFTER UPLOAD]
+- Demo video (YouTube, public, ≤3 min): https://youtu.be/m1bA26sNxik
 
 ## Built with
 JetBrains WebStorm, Python, JavaScript, HTML/CSS, GRID official data,
@@ -83,7 +84,7 @@ sample), 12,152 rounds, 607 games, 13 maps; 8,268 planted rounds
   headline; seeds 1–10 mean lift +11.6 pp), **plus a temporal split**
   (train earliest 168 series, test latest 72: 60.6% vs 46.8%, lift
   +13.9 pp, bootstrap [+11.2, +16.6] pp, n=2,402), probability
-  calibration (promised vs happened within ~3 pp in every bin),
+  calibration (promised vs happened within 3.5 pp in every bin),
   Wilson intervals on every rate, and every model variant reported
   (pooled, first-cast, 0–10s, recon/smoke-only, Operator pivot
   n=37) — including the weak ones.

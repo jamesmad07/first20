@@ -231,10 +231,33 @@
     <p class="sub">From utility cast in the <b>first 20 seconds</b> of a round, which site will they hit — and how much
         should a coach trust that signal? Every probability ships with its sample size and a Wilson 95% interval,
         validated on held-out series.</p>
+    <p class="mut"><a href="https://devpost.com/software/first20-early-utility-tell-reader" style="color:var(--acc)">Devpost submission</a>
+        · <a href="https://youtu.be/m1bA26sNxik" style="color:var(--acc)">Demo video</a>
+        · <a href="https://github.com/jamesmad07/first20" style="color:var(--acc)">Source + methodology</a></p>
     <div class="banner" id="synth">⚠ SYNTHETIC DEMO DATA — UI development only. These numbers are not GRID results. Run
         the pipeline on a local GRID clone to replace them.
     </div>
     <div class="kpis" id="kpis"></div>
+    <section class="card" style="margin-bottom:16px" id="trustCard" hidden><h2>When to trust the tell — it is a
+        fast-execute signal</h2>
+        <p class="mut">Same held-out rounds, split by how fast the spike went down. Stack on a strong early tell
+            when the round tempo is fast; on slow defaults the tell rotates away, so hold.</p>
+        <div style="overflow-x:auto">
+            <table id="trust">
+                <thead>
+                <tr>
+                    <th>Plant time</th>
+                    <th>Model</th>
+                    <th>Baseline</th>
+                    <th>Lift</th>
+                    <th>n</th>
+                    <th>Coach rule</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
     <div class="grid">
         <section class="card"><h2>1 · Pick the tell you just saw</h2>
             <div class="row"><label class="mut" for="map">Map</label><select id="map"></select>
@@ -343,6 +366,24 @@
             </table>
         </div>
     </section>
+    <section class="card" style="margin-top:16px"><h2>Held-out accuracy by map (all 13, sorted by lift)</h2>
+        <p class="mut">The tell lifts every map in the sample, but 3-site maps (Haven, Lotus) start from a lower
+            baseline and small-n maps (Summit n=20, Breeze n=69) carry wide intervals — read lift with its n.</p>
+        <div style="overflow-x:auto">
+            <table id="permap">
+                <thead>
+                <tr>
+                    <th>Map</th>
+                    <th>Model</th>
+                    <th>Baseline</th>
+                    <th>Lift</th>
+                    <th>Test n</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
     <section class="card" style="margin-top:16px"><h2>Method &amp; honesty checks</h2>
         <p class="mut" id="method"></p>
         <div class="row"><label class="mut">Judge/coach local import (.jsonl feed, parsed in your browser, never
@@ -403,6 +444,19 @@
             $('teamsCard').hidden = false;
             document.querySelector('#teams tbody').innerHTML = D.team_readability.map(t => `<tr><td>${t.team}</td><td><b>${pct(t.readable_rate)}</b></td><td>${pct(t.wilson95[0])}–${pct(t.wilson95[1])}</td><td>${t.n}</td></tr>`).join('');
         }
+        if (h.by_plant_time) {
+            $('trustCard').hidden = false;
+            const rules = {'plant<35s': 'Stack — fast execute, tell is loud',
+                'plant35-60s': 'Lean, do not fully commit',
+                'plant>=60s': 'Hold default — tell has rotated away'};
+            const labels = {'plant<35s': 'Fast plant (&lt;35s)', 'plant35-60s': 'Mid plant (35–60s)',
+                'plant>=60s': 'Slow plant (≥60s)'};
+            document.querySelector('#trust tbody').innerHTML = Object.entries(h.by_plant_time)
+                .map(([k, v]) => `<tr><td>${labels[k] || k}</td><td><b>${pct(v.acc)}</b></td><td>${pct(v.baseline_acc)}</td><td><b>${v.lift_pp >= 0 ? '+' : ''}${v.lift_pp} pp</b></td><td>${v.n}</td><td>${rules[k] || ''}</td></tr>`).join('');
+        }
+        document.querySelector('#permap tbody').innerHTML = Object.entries(D.per_map)
+            .sort((a, b) => (b[1].test_acc - b[1].test_base_acc) - (a[1].test_acc - a[1].test_base_acc))
+            .map(([k, v]) => `<tr><td>${k[0].toUpperCase() + k.slice(1)}</td><td><b>${pct(v.test_acc)}</b></td><td>${pct(v.test_base_acc)}</td><td>${v.test_acc >= v.test_base_acc ? '+' : ''}${(100 * (v.test_acc - v.test_base_acc)).toFixed(1)} pp</td><td>${v.test_n}</td></tr>`).join('');
         $('exportBrief').onclick = () => {
             const p = D.patterns.find(x => x.map === map && x.pattern === pattern);
             const lines = [`# FIRST20 brief — ${map} · tell ${pattern}`, '',
@@ -437,11 +491,11 @@
         $('bars').innerHTML = dist.map(([s, v]) => `<div class="bar"><div class="lab"><span>Hit <b>${s}</b></span><span>${pct(v)} · ${p.dist[s] || 0}/${p.n} rounds</span></div>
   <div class="track"><div class="fill" style="width:${100 * v}%"></div>${s === p.top_site ? `<div class="whisk" style="left:${100 * p.wilson95[0]}%;width:${100 * (p.wilson95[1] - p.wilson95[0])}%"></div>` : ''}</div></div>`).join('')
             + `<p class="mut">White whiskers = Wilson 95% interval on the top site. Pattern “${pattern}” on this map in train (per-map table; pooling maps mixes site semantics).</p>`;
-        const strong = p.top_rate >= 0.6 && p.wilson95[0] >= 0.5;
+        const strong = p.top_rate >= 0.6 && p.wilson95[0] >= 0.5 && p.n >= 30;
         $('anti').innerHTML = strong
             ? `Stack <b>3 toward ${p.top_site}</b> and play retake-light on the far site. This tell converted to a ${p.top_site} hit in <b>${pct(p.top_rate)}</b> of ${p.n} train rounds (Wilson ${pct(p.wilson95[0])}–${pct(p.wilson95[1])}).`
-            : `Hold the default <b>2–1–2</b>. This tell is not trustworthy enough to over-rotate: top site ${p.top_site} at ${pct(p.top_rate)} (Wilson ${pct(p.wilson95[0])}–${pct(p.wilson95[1])}, n=${p.n}).`;
-        $('evidence').textContent = `Held-out check: model ${pct(D.held_out.with_tell.acc)} vs baseline ${pct(D.held_out.with_tell.baseline_acc)} on planted rounds with a tell (n=${D.held_out.with_tell.n}).`;
+            : `Hold the default <b>2–1–2</b>. This tell is not trustworthy enough to over-rotate: top site ${p.top_site} at ${pct(p.top_rate)} (Wilson ${pct(p.wilson95[0])}–${pct(p.wilson95[1])}, n=${p.n})${p.n < 30 ? ' — below the n≥30 minimum for a stack call' : ''}.`;
+        $('evidence').textContent = `Stack rule: top site ≥60%, Wilson lower bound ≥50%, and n≥30 train rounds — otherwise hold. Held-out check: model ${pct(D.held_out.with_tell.acc)} vs baseline ${pct(D.held_out.with_tell.baseline_acc)} on planted rounds with a tell (n=${D.held_out.with_tell.n}).`;
         drawMap(p);
     }
 
