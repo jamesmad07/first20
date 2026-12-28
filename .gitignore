@@ -23,3 +23,6 @@ node_modules/
 BRIEF.md
 docs/COMPETITORS.md
 docs/VIDEO-PLAN.md
+
+# Demo video binary (upload to YouTube, not git)
+*.mp4
