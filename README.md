@@ -12,11 +12,16 @@ One coach question, answered visually in 10 seconds:
 > they hit — and how much should we trust that signal?
 
 Competitors map *where* utility is. FIRST20 predicts *where the round is
-going* from the earliest signal, with accuracy measured on held-out series
-(split by match, never by round), every rate shown with its sample size
-and a Wilson 95% interval. If the tell does not beat a per-map majority
+going* from the earliest signal, with headline accuracy measured on
+held-out series (split by match, never by round). Pattern bars in the UI
+are train-set conversions and are labelled as such; headline rates ship
+with sample sizes and Wilson/bootstrap intervals. If the tell does not beat a per-map majority
 baseline on held-out data, the tool says so — and the Operator-timing
 tell is evaluated as the pivot.
+
+**Judge path (60 seconds):** live demo KPIs → “When to trust” caveat →
+pick a tell / anti-strat call → temporal validation & calibration →
+limitations below. League-pooled per map, not opponent-specific.
 
 ## Measured result (real GRID data, re-verified 2026-12-28)
 
@@ -43,8 +48,9 @@ Lift bootstrap 95% (resampling whole test series): **[+9.9, +12.8] pp**
 headline, **[+11.6, +14.2] pp** temporal — both exclude 0. Across
 split seeds 1–10 headline lift averaged **+12.3 pp** (range +11.3 to
 +13.0; seed 7 is the minimum, reported as-is). The pattern model stays
-the headline because it was the pre-registered question and it powers
-the weak/strong coach call. Probability calibration (promised →
+the headline because it is the original coach question and it powers
+the weak/strong coach call; simpler variants are reported in the table
+rather than substituted after seeing the test split. Probability calibration (promised →
 happened, worst bin off by 1.4 pp): 41.9%→43.1% (n=2,137),
 50.5%→51.5% (n=688), 61.0%→59.6% (n=1,482), 71.0%→69.8% (n=2,692),
 81.0%→79.7% (n=1,274).
@@ -52,7 +58,10 @@ happened, worst bin off by 1.4 pp): 41.9%→43.1% (n=2,137),
 Honesty stratification: the tell is a **fast-execute signal** — plant
 <35s: 84.5% vs 53.7% (**+30.8 pp**, n=2,112); 35–60s: +9.8 pp
 (n=2,796); slow rounds ≥60s: only +0.3 pp (n=3,365) as defaults rotate
-away — on slow rounds the honest call is hold. Pistol rounds are the
+away — on slow rounds the honest call is hold. **Plant time is
+retrospective:** it is not known at 20 seconds, so this stratum
+diagnoses when the tell held; a live coach must pair it with observable
+tempo cues, not treat “fast plant” as a 20s input. Pistol rounds are the
 most readable phase (+16.7 pp, n=826); rounds with an attacker
 Operator are less readable (+6.2 pp, n=534) than rounds without
 (+11.6 pp, n=7,739). On 3-site maps, strong early utility toward B
@@ -69,8 +78,10 @@ subset is small (n=158).
 - Original schematic map (no Riot art), tell selector (early utility
   concentrated toward A/B/C, weak/strong), hit-probability bars with
   Wilson whiskers and `n` rounds.
-- One-sentence anti-strat call ("Stack 3 toward C… 78.6% of n=714 rounds")
-  — or an honest "hold the default, this tell is not trustworthy enough".
+- One-sentence anti-strat call ("Stack 3 toward C" on Haven C-strong,
+  78.6% of n=714 train rounds) — or an honest "hold the default, this
+  tell is not trustworthy enough". The stack rule is a fixed evidence
+  threshold for site-hit probability, not a validated round-win policy.
 - Held-out accuracy vs majority baseline, lift with a series-cluster
   bootstrap interval, strong-tell subset, log loss.
 - Temporal validation (train earlier series, test later), probability
@@ -78,7 +89,8 @@ subset is small (n=158).
 - Most-readable attacking teams table and a downloadable one-page
   brief (.md) / print view for match prep.
 - Strongest ability tells (map × ability × cast zone × 0–10s/10–20s),
-  ranked by Wilson lower bound, minimum n=20.
+  ranked by Wilson lower bound, minimum n=20 — exploratory train-set
+  leads with selection bias, not held-out per-cell promises.
 - Cloud9 self-scout: how readable Cloud9's own early utility is.
 - Operator mini-mode: early Operator-kill zone as a competing predictor.
 
@@ -141,12 +153,29 @@ data) and fails loudly on any mismatch.
 - **Validation:** 70/30 split **by series** (seed 7 headline, seeds
   1–10 reported) plus a temporal split (train earliest 70% of series
   by scheduled start, test latest 30%); lift intervals from a bootstrap
-  that resamples whole test series; Wilson intervals on every rate;
+  that resamples whole test series; Wilson intervals on headline rates;
   probability calibration and plant-time/round-phase/Operator strata
   reported so fast-exec strength is not oversold. Rounds are sorted
   before evaluation, so re-runs reproduce `ui/data.json` byte-for-byte.
 - Rolled-back games (`series-!started-game`) are dropped; two-session
   feeds reset round state at `grid-started-feed`.
+
+## Limitations
+
+- Accuracy is **conditional on a plant**: 29,085/42,798 rounds (68.0%)
+  have a plant label; unplanted rounds are excluded, never guessed, so
+  this is not “predicts every round”.
+- Cast position is where utility was **thrown from, not where it
+  landed**; zones are nearest plant-site clusters, so “toward A” is
+  coarse and can misread mid-map utility.
+- The model is **league-pooled per map, not opponent-specific**. A known
+  opponent's habits can differ; per-opponent tables are future work,
+  not a current claim.
+- Plant-time strata are retrospective (above); team readability and
+  strongest ability tells are descriptive/exploratory, not held-out.
+- Summit is tiny in this corpus (test n=16); read its lift as noise.
+- No synthetic numbers are used in any published claim; synthetic mode
+  exists only for UI development and is banner-labelled.
 
 ## Data license
 
@@ -164,7 +193,7 @@ Opened and verified in **WebStorm 2026.3.2** (anonymous 30-day trial;
 trial terms allow commercial use): committed `.idea/` settings, code
 inspections run (one real accessibility fix applied, the rest triaged
 in writing), formatter applied to `ui/index.html`, pipeline tests
-re-run green (5/5) afterwards. Evidence: `docs/JETBRAINS.md`,
+re-run green afterwards (suite now 7/7). Evidence: `docs/JETBRAINS.md`,
 screenshot `docs/webstorm-first20.png`. GRID data was never opened in
 the IDE; it stays outside this repo.
 

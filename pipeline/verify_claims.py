@@ -129,6 +129,56 @@ def main():
                   "42,798", "8,273", "857"):
         check(f"README carries {token}", token in readme)
 
+    # --- audit extension (2026-12-30): recompute secondary aggregates and
+    # fail on stale pre-full-corpus tokens returning to judge-facing text.
+    for name, v in d["variants"].items():
+        check(f"variant {name}: lift from rates",
+              close(v["lift_pp"], 100 * (v["acc"] - v["baseline_acc"]), 0.06),
+              f"{v['lift_pp']} pp, n={v['n']}")
+        if "correct" in v:  # exact counts stored on future pipeline reruns
+            check(f"variant {name}: acc = correct/n",
+                  close(v["acc"], v["correct"] / v["n"]))
+    check("headline variant matches headline block",
+          d["variants"]["per_map_pattern"]["acc"] == h["all_planted"]["acc"]
+          and d["variants"]["per_map_pattern"]["n"] == h["all_planted"]["n"])
+    bad = []
+    for pat in d["patterns"]:
+        top = max(pat["dist"].values())
+        lo, hi = wilson(top, pat["n"])
+        if not (close(pat["top_rate"], top / pat["n"], 0.001)
+                and close(pat["wilson95"][0], lo, 0.0015)
+                and close(pat["wilson95"][1], hi, 0.0015)):
+            bad.append((pat["map"], pat["pattern"]))
+    check("every pattern top_rate/Wilson recomputes", not bad, str(bad[:3]))
+    bad = [t["ability"] for t in d["top_tells"]
+           if t["n"] < 20 or not close(t["wilson95"][0],
+                                       wilson(round(t["rate"] * t["n"]),
+                                              t["n"])[0], 0.01)]
+    check("top tells n>=20 with plausible Wilson lower bounds", not bad)
+    bad = [t["team"] for t in d["team_readability"]
+           if not close(t["readable_rate"], t["readable"] / t["n"], 0.001)]
+    check("team readability rates recompute", not bad)
+    op = d["operator_pivot"]
+    check("operator pivot rate recomputes",
+          close(op["acc"], op["zone_predicts_hit"] / op["n"], 0.001),
+          f"{op['zone_predicts_hit']}/{op['n']}")
+    check("per-map lift positive on all 13 maps (rounded rates)",
+          all(v["test_acc"] > v["test_base_acc"]
+              for v in d["per_map"].values()))
+    check("plant-time fast stratum share",
+          close(h["by_plant_time"]["plant<35s"]["n"] / h["all_planted"]["n"],
+                0.255, 0.002))
+    judge_text = readme + (ROOT / "ui" / "index.html").read_text() \
+        + (ROOT / "AI_WORKFLOW.md").read_text() \
+        + (ROOT / "docs" / "SUBMISSION-DRAFT.md").read_text()
+    for stale in ("Summit n=20", "Breeze n=69", "subset n=37",
+                  "pre-registered question", "Wilson intervals on every rate",
+                  "Every probability ships"):
+        check(f"no stale token: {stale!r}", stale not in judge_text)
+    for token in ("Retrospective diagnostic", "not opponent-specific",
+                  "conditional on a plant", "train-set conversions"):
+        check(f"judge text carries caveat: {token!r}", token in judge_text)
+
     print()
     if FAILURES:
         print(f"{len(FAILURES)} FAILURE(S): {FAILURES}")

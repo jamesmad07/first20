@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>FIRST20 — Early-Utility Tell Reader</title>
+    <meta name="description"
+          content="Held-out validated VALORANT scouting: from utility cast in the first 20 seconds, which site will they hit — and how much should a coach trust it?">
+    <meta name="theme-color" content="#0b1020">
     <style>
         :root {
             --bg: #0b1020;
@@ -71,6 +74,40 @@
         @media (max-width: 860px) {
             .grid {
                 grid-template-columns:1fr
+            }
+
+            .kpis {
+                grid-template-columns:1fr
+            }
+
+            h1 {
+                font-size: 36px
+            }
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--warn);
+            outline-offset: 2px
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                color: #111
+            }
+
+            .card, .kpi {
+                background: #fff;
+                border-color: #bbb;
+                break-inside: avoid
+            }
+
+            .mut, .sub, .foot, th {
+                color: #333
+            }
+
+            button, input, select, .banner {
+                display: none !important
             }
         }
 
@@ -229,8 +266,12 @@
 <div class="wrap">
     <h1>FIRST<span>20</span></h1>
     <p class="sub">From utility cast in the <b>first 20 seconds</b> of a round, which site will they hit — and how much
-        should a coach trust that signal? Every probability ships with its sample size and a Wilson 95% interval,
-        validated on held-out series.</p>
+        should a coach trust that signal? Headline accuracy is validated on held-out series; pattern bars are
+        train-set conversions and are labelled as such, with sample sizes and Wilson 95% intervals on the top
+        site.</p>
+    <p class="mut"><b>Judge path (60 seconds):</b> headline KPIs → “When to trust” caveat → pick a tell and read
+        the anti-strat call → temporal validation &amp; calibration → Method &amp; limitations. Corpus: 857 series ·
+        42,798 rounds · 29,085 planted (68.0% label coverage). League-pooled, not opponent-specific.</p>
     <p class="mut"><a href="https://devpost.com/software/first20-early-utility-tell-reader" style="color:var(--acc)">Devpost submission</a>
         · <a href="https://youtu.be/m1bA26sNxik" style="color:var(--acc)">Demo video</a>
         · <a href="https://github.com/jamesmad07/first20" style="color:var(--acc)">Source + methodology</a></p>
@@ -240,8 +281,10 @@
     <div class="kpis" id="kpis"></div>
     <section class="card" style="margin-bottom:16px" id="trustCard" hidden><h2>When to trust the tell — it is a
         fast-execute signal</h2>
-        <p class="mut">Same held-out rounds, split by how fast the spike went down. Stack on a strong early tell
-            when the round tempo is fast; on slow defaults the tell rotates away, so hold.</p>
+        <p class="mut">Same held-out rounds, split by how fast the spike went down. <b>Retrospective diagnostic,
+            not a 20-second input:</b> plant time is only known later, so this table explains <i>when the tell
+            held</i> — it cannot by itself tell a coach at 20s that a plant will be fast. Use it with live tempo
+            cues (early contact, committed execute utility); on slow defaults the tell rotates away, so hold.</p>
         <div style="overflow-x:auto">
             <table id="trust">
                 <thead>
@@ -251,7 +294,8 @@
                     <th>Baseline</th>
                     <th>Lift</th>
                     <th>n</th>
-                    <th>Coach rule</th>
+                    <th>Share of held-out</th>
+                    <th>Coach reading</th>
                 </tr>
                 </thead>
                 <tbody></tbody>
@@ -270,15 +314,18 @@
             <div class="row"><button id="exportBrief">Download one-page brief (.md)</button>
                 <button onclick="window.print()">Print / PDF</button></div>
         </section>
-        <section class="card"><h2>2 · Where the round goes</h2>
-            <div id="bars"></div>
+        <section class="card"><h2>2 · Where the round goes (train conversion)</h2>
+            <div id="bars" aria-live="polite"></div>
             <h2 style="margin-top:20px">3 · Anti-strat call</h2>
-            <div class="anti" id="anti"></div>
+            <div class="anti" id="anti" aria-live="polite"></div>
             <p class="mut" id="evidence"></p>
         </section>
     </div>
     <section class="card" style="margin-top:16px"><h2>Strongest ability tells (train set, n ≥ 20, ranked by Wilson lower
         bound)</h2>
+        <p class="mut">Exploratory and selection-biased by construction: these are the top cells ranked from many
+            map × ability × zone × timing cells on train data, so expect regression on new series. They are leads
+            for VOD review, not held-out per-cell promises.</p>
         <div style="overflow-x:auto">
             <table id="tells">
                 <thead>
@@ -351,7 +398,8 @@
     <section class="card" style="margin-top:16px" id="teamsCard" hidden><h2>Most readable attacking teams
         (descriptive, all rounds, n ≥ 80 planted with a tell)</h2>
         <p class="mut">Share of planted attacker rounds where the dominant early-utility zone already equals the
-            plant site. High = their first 20 seconds give the round away; Cloud9 self-scout is in Method below.</p>
+            plant site. Descriptive only (all rounds, map mix not adjusted, no baseline), so do not rank teams as
+            “easy/hard to read” from this alone; Cloud9 self-scout is in Method below.</p>
         <div style="overflow-x:auto">
             <table id="teams">
                 <thead>
@@ -367,8 +415,8 @@
         </div>
     </section>
     <section class="card" style="margin-top:16px"><h2>Held-out accuracy by map (all 13, sorted by lift)</h2>
-        <p class="mut">The tell lifts every map in the sample, but 3-site maps (Haven, Lotus) start from a lower
-            baseline and small-n maps (Summit n=20, Breeze n=69) carry wide intervals — read lift with its n.</p>
+        <p class="mut" id="permapNote">The tell lifts every map in the sample, but 3-site maps (Haven, Lotus) start
+            from a lower baseline and small-n maps carry wide uncertainty — read lift with its n.</p>
         <div style="overflow-x:auto">
             <table id="permap">
                 <thead>
@@ -384,18 +432,38 @@
             </table>
         </div>
     </section>
-    <section class="card" style="margin-top:16px"><h2>Method &amp; honesty checks</h2>
+    <section class="card" style="margin-top:16px"><h2>Method, honesty checks &amp; limitations</h2>
         <p class="mut" id="method"></p>
-        <div class="row"><label class="mut">Judge/coach local import (.jsonl feed, parsed in your browser, never
-            uploaded):</label>
-            <input type="file" id="import" accept=".jsonl,.txt"><span class="mut" id="importOut"></span></div>
+        <p class="mut"><b>Limitations judges should hold us to:</b> (1) accuracy is conditional on a plant happening
+            — unplanted rounds (32.0%) are excluded, never guessed; (2) cast position is where utility was thrown
+            from, not where it landed, and zones are nearest plant-site clusters, so “toward A” is coarse;
+            (3) the model is league-pooled per map, not opponent-specific — a known opponent can differ;
+            (4) plant-time strata are retrospective (see above); (5) the stack/hold rule is a fixed evidence
+            threshold for site-hit probability, not a validated round-win policy; (6) Summit is tiny in this corpus
+            and team readability is descriptive. No synthetic numbers are used in any claim on this page.</p>
+        <div class="row"><label class="mut" for="import">Judge/coach local counter (.jsonl feed, counted in your
+            browser, never uploaded; this does not recompute the model — re-run the pipeline for that):</label>
+            <input type="file" id="import" accept=".jsonl,.txt"><span class="mut" id="importOut"
+                                                                          aria-live="polite"></span></div>
     </section>
+    <noscript><p class="mut">JavaScript is off, so the interactive demo cannot load its aggregates. Headline result:
+        held-out 61.1% vs 49.8% per-map majority baseline (+11.3 pp, n=8,273 planted rounds, 857 series). See the
+        linked Devpost submission and repository README for full methodology.</p></noscript>
     <p class="foot">FIRST20 · Cloud9 × JetBrains Sky's The Limit 2026, Category 1. Code MIT. GRID data is proprietary
         and is not bundled — only small derived aggregates (counts/rates) are shown. Not endorsed by Riot Games.</p>
 </div>
 <script>
     let D = null, map = null, pattern = null;
     const $ = id => document.getElementById(id), pct = x => x == null ? '—' : (100 * x).toFixed(1) + '%';
+    const num = x => x == null ? '—' : Number(x).toLocaleString('en-US');
+    const esc = x => String(x).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    const wilson = (k, n) => {
+        if (!n) return [0, 0];
+        const z = 1.959964, p = k / n, den = 1 + z * z / n;
+        const c = (p + z * z / (2 * n)) / den;
+        const h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den;
+        return [Math.max(0, c - h), Math.min(1, c + h)];
+    };
     fetch('data.json').then(r => r.json()).then(d => {
         D = d;
         init()
@@ -406,11 +474,12 @@
     function init() {
         if (D.synthetic) $('synth').style.display = 'block';
         const h = D.held_out, m = D.meta;
+        const baseW = wilson(h.all_planted.baseline_correct, h.all_planted.n);
         $('kpis').innerHTML = [
-            [h.all_planted.acc, 'held-out accuracy (planted rounds, n=' + h.all_planted.n + ')'],
-            [h.all_planted.baseline_acc, 'per-map majority baseline, same rounds'],
-            [null, 'lift ' + (h.all_planted.lift_pp >= 0 ? '+' : '') + h.all_planted.lift_pp + ' pp · bootstrap 95% [' + h.lift_bootstrap95_pp.join(', ') + '] pp'],
-        ].map(([v, l]) => `<div class="kpi"><div class="v">${v == null ? 'Δ' : pct(v)}</div><div class="l">${l}</div></div>`).join('');
+            [pct(h.all_planted.acc), 'held-out accuracy, planted rounds (Wilson ' + pct(h.all_planted.wilson95[0]) + '–' + pct(h.all_planted.wilson95[1]) + ', n=' + num(h.all_planted.n) + ')'],
+            [pct(h.all_planted.baseline_acc), 'per-map majority baseline, same rounds (Wilson ' + pct(baseW[0]) + '–' + pct(baseW[1]) + ')'],
+            [(h.all_planted.lift_pp >= 0 ? '+' : '') + h.all_planted.lift_pp.toFixed(1) + ' pp', 'lift · series-cluster bootstrap 95% [' + h.lift_bootstrap95_pp.join(', ') + '] pp'],
+        ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
         const maps = Object.keys(D.per_map);
         $('map').innerHTML = maps.map(x => `<option value="${x}">${x[0].toUpperCase() + x.slice(1)}</option>`).join('');
         map = maps.slice().sort((a, b) => D.per_map[b].test_n - D.per_map[a].test_n)[0];
@@ -423,7 +492,7 @@
                 .sort((a, b) => b.top_rate - a.top_rate)[0]?.pattern
             || D.patterns.find(p => p.map === map).pattern;
         const tb = document.querySelector('#tells tbody');
-        tb.innerHTML = D.top_tells.slice(0, 12).map(t => `<tr><td>${t.map[0].toUpperCase() + t.map.slice(1)}</td><td>${t.ability}</td><td>${t.zone}</td><td>${t.timing}</td><td><b>${t.hit_site}</b></td><td>${pct(t.rate)}</td><td>${pct(t.wilson95[0])}–${pct(t.wilson95[1])}</td><td>${t.n}</td></tr>`).join('') || '<tr><td colspan="8">No ability tell reached n ≥ 20 yet.</td></tr>';
+        tb.innerHTML = D.top_tells.slice(0, 12).map(t => `<tr><td>${t.map[0].toUpperCase() + t.map.slice(1)}</td><td>${esc(t.ability)}</td><td>${t.zone}</td><td>${t.timing}</td><td><b>${t.hit_site}</b></td><td>${pct(t.rate)}</td><td>${pct(t.wilson95[0])}–${pct(t.wilson95[1])}</td><td>${t.n}</td></tr>`).join('') || '<tr><td colspan="8">No ability tell reached n ≥ 20 yet.</td></tr>';
         const vt = document.querySelector('#variants tbody');
         if (D.variants) {
             vt.innerHTML = Object.entries(D.variants).map(([k, v]) => `<tr><td>${k.replaceAll('_', ' ')}</td><td><b>${pct(v.acc)}</b></td><td>${pct(v.wilson95[0])}–${pct(v.wilson95[1])}</td><td>${pct(v.baseline_acc)}</td><td>${v.lift_pp >= 0 ? '+' : ''}${v.lift_pp} pp</td><td>[${v.lift_bootstrap95_pp.join(', ')}] pp</td><td>${v.n}</td></tr>`).join('');
@@ -442,18 +511,20 @@
         }
         if (D.team_readability && D.team_readability.length) {
             $('teamsCard').hidden = false;
-            document.querySelector('#teams tbody').innerHTML = D.team_readability.map(t => `<tr><td>${t.team}</td><td><b>${pct(t.readable_rate)}</b></td><td>${pct(t.wilson95[0])}–${pct(t.wilson95[1])}</td><td>${t.n}</td></tr>`).join('');
+            document.querySelector('#teams tbody').innerHTML = D.team_readability.map(t => `<tr><td>${esc(t.team)}</td><td><b>${pct(t.readable_rate)}</b></td><td>${pct(t.wilson95[0])}–${pct(t.wilson95[1])}</td><td>${t.n}</td></tr>`).join('');
         }
         if (h.by_plant_time) {
             $('trustCard').hidden = false;
-            const rules = {'plant<35s': 'Stack — fast execute, tell is loud',
-                'plant35-60s': 'Lean, do not fully commit',
-                'plant>=60s': 'Hold default — tell has rotated away'};
+            const rules = {'plant<35s': 'Tell was loud when executes were this fast',
+                'plant35-60s': 'Lean only with live tempo confirmation',
+                'plant>=60s': 'Hold default — tell had rotated away'};
             const labels = {'plant<35s': 'Fast plant (&lt;35s)', 'plant35-60s': 'Mid plant (35–60s)',
                 'plant>=60s': 'Slow plant (≥60s)'};
             document.querySelector('#trust tbody').innerHTML = Object.entries(h.by_plant_time)
-                .map(([k, v]) => `<tr><td>${labels[k] || k}</td><td><b>${pct(v.acc)}</b></td><td>${pct(v.baseline_acc)}</td><td><b>${v.lift_pp >= 0 ? '+' : ''}${v.lift_pp} pp</b></td><td>${v.n}</td><td>${rules[k] || ''}</td></tr>`).join('');
+                .map(([k, v]) => `<tr><td>${labels[k] || k}</td><td><b>${pct(v.acc)}</b></td><td>${pct(v.baseline_acc)}</td><td><b>${v.lift_pp >= 0 ? '+' : ''}${v.lift_pp} pp</b></td><td>${num(v.n)}</td><td>${pct(v.n / h.all_planted.n)}</td><td>${rules[k] || ''}</td></tr>`).join('');
         }
+        const smallest = Object.entries(D.per_map).sort((a, b) => a[1].test_n - b[1].test_n).slice(0, 2);
+        $('permapNote').textContent = 'The tell lifts every map in the sample, but 3-site maps (Haven, Lotus) start from a lower baseline and small-n maps (' + smallest.map(([k, v]) => k[0].toUpperCase() + k.slice(1) + ' test n=' + num(v.test_n)).join(', ') + ') carry wide uncertainty — read lift with its n. Per-map counts are not stored in this aggregate, so no per-map Wilson interval is fabricated from rounded rates.';
         document.querySelector('#permap tbody').innerHTML = Object.entries(D.per_map)
             .sort((a, b) => (b[1].test_acc - b[1].test_base_acc) - (a[1].test_acc - a[1].test_base_acc))
             .map(([k, v]) => `<tr><td>${k[0].toUpperCase() + k.slice(1)}</td><td><b>${pct(v.test_acc)}</b></td><td>${pct(v.test_base_acc)}</td><td>${v.test_acc >= v.test_base_acc ? '+' : ''}${(100 * (v.test_acc - v.test_base_acc)).toFixed(1)} pp</td><td>${v.test_n}</td></tr>`).join('');
@@ -464,9 +535,16 @@
                 `Held-out accuracy ${pct(h.all_planted.acc)} vs baseline ${pct(h.all_planted.baseline_acc)} (lift ${h.all_planted.lift_pp} pp, n=${h.all_planted.n}, ${m.series_total} series, ${m.rounds_total} rounds).`,
                 D.temporal ? `Temporal validation (train earlier, test later): ${pct(D.temporal.held_out.all_planted.acc)} vs ${pct(D.temporal.held_out.all_planted.baseline_acc)} (n=${D.temporal.held_out.all_planted.n}).` : '',
                 '', '## Strongest ability tells (train, n≥20)',
-                ...D.top_tells.slice(0, 5).map(t => `- ${t.map}: ${t.ability} toward ${t.zone} (${t.timing}) → hit ${t.hit_site} ${pct(t.rate)} (Wilson ${pct(t.wilson95[0])}–${pct(t.wilson95[1])}, n=${t.n})`),
-                '', `Cloud9 self-scout readability: ${pct(D.cloud9_self_scout.readable_rate)} (n=${D.cloud9_self_scout.with_tell}).`,
-                'Aggregates only; GRID raw data not included. Not endorsed by Riot Games.'];
+                ...D.top_tells.slice(0, 5).map(t => `- ${t.map}: ${esc(t.ability)} toward ${t.zone} (${t.timing}) → hit ${t.hit_site} ${pct(t.rate)} (Wilson ${pct(t.wilson95[0])}–${pct(t.wilson95[1])}, n=${t.n})`),
+                '', `Cloud9 self-scout readability (descriptive): ${pct(D.cloud9_self_scout.readable_rate)} (n=${D.cloud9_self_scout.with_tell}).`,
+                '', '## Caveats',
+                '- Accuracy is conditional on a plant (68.0% label coverage); unplanted rounds excluded.',
+                '- Pattern bars are train conversions; headline/temporal numbers are held-out by series.',
+                '- Plant-time strata are retrospective diagnostics, not known at 20s.',
+                '- League-pooled per map, not opponent-specific; stack rule is not a validated round-win policy.',
+                '- Cast position is throw origin, not landing spot; zones are nearest plant-site clusters.',
+                'Aggregates only; GRID raw data not included. Not endorsed by Riot Games.',
+                'Devpost: https://devpost.com/software/first20-early-utility-tell-reader · Demo: https://jamesmad07.github.io/first20/'];
             const a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/markdown'}));
             a.download = `first20-brief-${map}.md`;
@@ -481,21 +559,21 @@
         const sites0 = D.per_map[map].sites;
         const pats = D.patterns.filter(p => p.map === map && p.pattern !== 'none' && sites0.includes(p.pattern.split('-')[0])).map(p => p.pattern);
         if (!pats.includes(pattern)) pattern = pats[0];
-        $('patterns').innerHTML = pats.map(p => `<button data-p="${p}" class="${p === pattern ? 'on' : ''}">${p.replace('-', ' · ')}</button>`).join('');
+        $('patterns').innerHTML = pats.map(p => `<button data-p="${p}" aria-pressed="${p === pattern}" class="${p === pattern ? 'on' : ''}">${p.replace('-', ' · ')}</button>`).join('');
         document.querySelectorAll('#patterns button').forEach(b => b.onclick = () => {
             pattern = b.dataset.p;
             render()
         });
         const p = D.patterns.find(x => x.map === map && x.pattern === pattern), sites = D.per_map[map].sites;
         const dist = sites.map(s => [s, (p.dist[s] || 0) / p.n]);
-        $('bars').innerHTML = dist.map(([s, v]) => `<div class="bar"><div class="lab"><span>Hit <b>${s}</b></span><span>${pct(v)} · ${p.dist[s] || 0}/${p.n} rounds</span></div>
+        $('bars').innerHTML = dist.map(([s, v]) => `<div class="bar"><div class="lab"><span>Hit <b>${s}</b></span><span>${pct(v)} train · model (Laplace) ${pct(((p.dist[s] || 0) + 1) / (p.n + sites.length))} · ${num(p.dist[s] || 0)}/${num(p.n)} rounds</span></div>
   <div class="track"><div class="fill" style="width:${100 * v}%"></div>${s === p.top_site ? `<div class="whisk" style="left:${100 * p.wilson95[0]}%;width:${100 * (p.wilson95[1] - p.wilson95[0])}%"></div>` : ''}</div></div>`).join('')
-            + `<p class="mut">White whiskers = Wilson 95% interval on the top site. Pattern “${pattern}” on this map in train (per-map table; pooling maps mixes site semantics).</p>`;
+            + `<p class="mut">Bars are raw train-set conversions for pattern “${pattern}” on this map; “model (Laplace)” is the smoothed probability the held-out evaluation used. White whiskers = Wilson 95% interval on the top site only. Pooling maps would mix site semantics.</p>`;
         const strong = p.top_rate >= 0.6 && p.wilson95[0] >= 0.5 && p.n >= 30;
         $('anti').innerHTML = strong
             ? `Stack <b>3 toward ${p.top_site}</b> and play retake-light on the far site. This tell converted to a ${p.top_site} hit in <b>${pct(p.top_rate)}</b> of ${p.n} train rounds (Wilson ${pct(p.wilson95[0])}–${pct(p.wilson95[1])}).`
             : `Hold the default <b>2–1–2</b>. This tell is not trustworthy enough to over-rotate: top site ${p.top_site} at ${pct(p.top_rate)} (Wilson ${pct(p.wilson95[0])}–${pct(p.wilson95[1])}, n=${p.n})${p.n < 30 ? ' — below the n≥30 minimum for a stack call' : ''}.`;
-        $('evidence').textContent = `Stack rule: top site ≥60%, Wilson lower bound ≥50%, and n≥30 train rounds — otherwise hold. Held-out check: model ${pct(D.held_out.with_tell.acc)} vs baseline ${pct(D.held_out.with_tell.baseline_acc)} on planted rounds with a tell (n=${D.held_out.with_tell.n}).`;
+        $('evidence').textContent = `Stack rule (fixed evidence threshold, not a validated round-win policy): top site ≥60%, Wilson lower bound ≥50%, and n≥30 train rounds — otherwise hold. Held-out check: model ${pct(D.held_out.with_tell.acc)} vs baseline ${pct(D.held_out.with_tell.baseline_acc)} on planted rounds with a tell (n=${num(D.held_out.with_tell.n)}).`;
         drawMap(p);
     }
 
@@ -517,6 +595,10 @@
     $('import').onchange = async e => {
         const f = e.target.files[0];
         if (!f) return;
+        if (f.size > 50 * 1024 * 1024) {
+            $('importOut').textContent = 'File too large for the in-browser counter (50 MB cap). Decompress/split the .jsonl, or re-run the pipeline locally.';
+            return;
+        }
         const txt = await f.text();
         let casts = 0, plants = 0, rounds = 0;
         for (const line of txt.split('\n')) {
@@ -524,7 +606,7 @@
             if (line.includes('plantBomb')) plants++;
             if (line.includes('round-ended-freezetime')) rounds++;
         }
-        $('importOut').textContent = `${f.name}: ${rounds} round starts, ${casts} ability-cast envelopes, ${plants} plant envelopes (counted locally).`;
+        $('importOut').textContent = `${f.name}: ${num(rounds)} round starts, ${num(casts)} ability-cast envelopes, ${num(plants)} plant envelopes (counted locally; model not recomputed).`;
     };
 </script>
 </body>

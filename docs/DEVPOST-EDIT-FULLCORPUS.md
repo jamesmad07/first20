@@ -1,4 +1,9 @@
-# Devpost edit — FIRST20 full-corpus numbers (parent applies, verify after reload)
+# Devpost edit — FIRST20 full-corpus numbers (APPLIED per parent record 2026-12-28; verify live, do not blindly re-apply)
+
+## Optional add (2026-12-30 audit): Limitations paragraph
+Add the "Limitations (stated, not buried)" paragraph from
+docs/SUBMISSION-DRAFT.md to the story/methodology, plus the
+retrospective plant-time sentence in insight 1. Nothing else changes.
 
 Submission: https://devpost.com/software/first20-early-utility-tell-reader
 Do not change category, repo/demo/video links, or bonus-prize fields.

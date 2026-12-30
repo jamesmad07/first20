@@ -21,7 +21,8 @@ Run on 2026-12-28, before submission.
    `ui/index.html` (now 397 lines, readable). The Python pipeline is
    outside WebStorm's language scope; it is covered by its own tests.
 5. Re-verified after formatting: `python3 pipeline/test_first20.py`
-   → 3/3 tests passed. UI behaviour unchanged (layout only).
+   → 3/3 tests passed at that time (suite later grew; see STATUS.md for
+   the current count). UI behaviour unchanged (layout only).
 
 ## Inspection triage (honest)
 - One real fix: the Map `<select>` had a visual label with no `for`

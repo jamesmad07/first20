@@ -20,7 +20,7 @@ Method (honest by construction):
     Rounds without a plant are counted for coverage, excluded from accuracy.
   - Split is by SERIES (match), never by round, so no round leaks.
   - Model = conditional probability table P(hit site | tell pattern)
-    with Laplace smoothing; every rate ships with n and a Wilson interval.
+    with Laplace smoothing; headline rates ship with n and intervals.
   - Baseline = per-map majority site from train. Lift must beat it on
     held-out series or we say so and pivot to the Operator timing tell.
 """
@@ -733,6 +733,8 @@ def evaluate(rounds: list[Round], seed: int = 7,
             "rounds": len(mr), "games": len({(r.series_id, r.game_id) for r in mr}),
             "planted": sum(1 for r in mr if r.plant_x is not None),
             "test_n": len(mt),
+            "test_correct": sum(x["pred"] == x["hit"] for x in mt),
+            "test_baseline_correct": sum(x["base"] == x["hit"] for x in mt),
             "test_acc": round(sum(x["pred"] == x["hit"] for x in mt) / len(mt), 3) if mt else None,
             "test_base_acc": round(sum(x["base"] == x["hit"] for x in mt) / len(mt), 3) if mt else None,
             "sites": sm.sites(m),
@@ -959,7 +961,8 @@ def evaluate_variants(rounds: list[Round], seed: int = 7) -> dict:
         lifts.sort()
         lo, hi = wilson(mk, n)
         out[name] = {
-            "n": n, "acc": round(mk / n, 4) if n else None,
+            "n": n, "correct": mk, "baseline_correct": bk,
+            "acc": round(mk / n, 4) if n else None,
             "wilson95": [round(lo, 3), round(hi, 3)],
             "baseline_acc": round(bk / n, 4) if n else None,
             "lift_pp": round(100 * (mk - bk) / n, 2) if n else None,

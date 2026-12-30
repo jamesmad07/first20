@@ -1,4 +1,4 @@
-# FIRST20 — STATUS (2026-12-28, SUBMITTED — editable until 13 Jan 2027 02:00 WIB)
+# FIRST20 — STATUS (audit 2026-12-30; SUBMITTED — editable until 13 Jan 2027 02:00 WIB)
 
 ## Verified results (full corpus, 2026-12-28, all 857 series)
 - Suzuki approved processing the GRID starter clone explicitly
@@ -34,10 +34,13 @@
   n=2,477): headline rate is 1.1 pp lower but on 3.3× the held-out
   sample, with tighter intervals, stronger temporal lift, and
   calibration improving 3.5 pp → 1.4 pp worst bin. Full-corpus
-  parity with competitors is now closed. README/UI/draft updated;
-  Devpost live text still carries 240-series numbers until parent
-  applies docs/DEVPOST-EDIT-FULLCORPUS.md. Demo video still shows
-  240-series numbers (disclose or re-record before deadline).
+  parity with competitors is now closed. README/UI/draft updated and
+  (per parent record 2026-12-28) the Devpost text + video description
+  were updated to full-corpus numbers; the video frames themselves
+  still show 240-series numbers, disclosed in its description.
+  Re-verify live Devpost/Pages after any push — public search cache on
+  2026-12-30 still showed the old 240-series README, i.e. local commit
+  82f11f1 may not be pushed yet.
 
 ## Callout calibration (was remaining item 1 — DONE, and it mattered)
 Schematic x-order cluster letters had **A/B swapped on 9 of 13 maps**
@@ -59,7 +62,7 @@ Details in internal docs/COMPETITORS.md (not in public repo).
 
 ## Done for submission
 - JetBrains WebStorm evidence (docs/JETBRAINS.md, .idea/ committed),
-  AI_WORKFLOW.md bonus story, LICENSE MIT, tests 5/5.
+  AI_WORKFLOW.md bonus story, LICENSE MIT, tests now 7/7.
 - UI: tell picker, probability bars + Wilson whiskers + n, anti-strat
   card, strongest ability tells, all variants, temporal + calibration
   + strata, readable-teams table, one-page brief download/print,
@@ -69,8 +72,8 @@ Details in internal docs/COMPETITORS.md (not in public repo).
 
 ## Submitted (2026-12-28)
 - Devpost: https://devpost.com/software/first20-early-utility-tell-reader
-  (Category 1; live text still 240-series numbers until parent
-  applies the full-corpus edit below).
+  (Category 1; full-corpus edit applied per parent record — verify
+  live before deadline, do not blindly re-apply the edit doc).
 - Demo video public: https://youtu.be/m1bA26sNxik
 - Demo: https://jamesmad07.github.io/first20/ (data.json updated to
   full-corpus aggregates in this pass; verify Pages after push).
@@ -86,21 +89,60 @@ Details in internal docs/COMPETITORS.md (not in public repo).
   links, and an n≥30 minimum for a stack call (Summit B-strong 8/9
   previously triggered "stack 3" on n=9).
 - Full-corpus pass: verify_claims.py updated to full-corpus counts,
-  all checks pass; tests 5/5.
+  all checks pass; tests then 5/5, now 7/7.
+
+## Audit + maximize pass (2026-12-30, local only — not pushed)
+- Competitor refresh (public search): new/stronger Cat1 entries since
+  28 Dec check — **Tells** (r1chofficial, 27 Dec: VOD reader, team
+  dossier, rounds behind every number), **Skyline Scout** (817 series,
+  evidence-graded prep slots, validated 66.9% vs 40.0% naive, published
+  NO-SHIP rejections), **Bull Run** (video 29 Dec: forecast + game plan
+  + watch-the-rounds), **Utility Lens** (team×map×side heatmaps,
+  methodology/limitations on-page). Bar moved to opponent-specific,
+  evidence-behind-the-call, limitations on-page. FIRST20 remains
+  league-pooled — now stated explicitly everywhere instead of implied.
+- Stale/overclaim fixes: UI per-map note had wrong small-n labels
+  (Summit n=20/Breeze n=69 → dynamic from data; actual test n=16/333);
+  AI_WORKFLOW Operator subset n=37 → n=158; "every rate / every
+  probability" and "pre-registered" softened to what is true; STATUS
+  Devpost-pending text corrected (above).
+- Honesty framing: plant-time strata labelled retrospective diagnostic
+  (not knowable at 20s) in UI/README/draft/brief; pattern bars labelled
+  train conversions with Laplace model probability shown; stack rule
+  labelled fixed threshold, not validated round-win policy; ability
+  tells = selection-biased exploratory; team readability = descriptive,
+  map-mix unadjusted; limitations section added (planted-only 68.0%,
+  cast origin ≠ landing, league-pooled, Summit tiny). No synthetic
+  claim anywhere.
+- UI judge path + KPI lift value/Wilson, share-of-held-out in trust
+  table, brief export now carries caveats + links, import counter
+  capped/labelled as counter-only, aria-pressed/live, focus-visible,
+  print CSS, mobile KPIs, noscript headline, meta description,
+  dynamic-text escaping.
+- Pipeline: future reruns store exact per-map/variant correct counts
+  (current data.json untouched — no hand-edited aggregates); tests
+  5/5 → 7/7 (tell buckets incl. defender-cast exclusion, Wilson
+  shrinkage); verify_claims extended (variants, patterns, top tells,
+  teams, operator pivot, stale-token + caveat-token guards) — all pass.
 
 ## Remaining (exact)
-1. Parent: apply docs/DEVPOST-EDIT-FULLCORPUS.md to the live Devpost
-   text (story + methodology), verify after reload; decide whether
-   to re-record the demo video with full-corpus numbers or add a
-   description note that numbers were updated after recording.
-2. Buy-type strata still need economy fields parsed (not in current
-   features); round-phase + Operator strata cover part honestly.
-3. Before deadline: final parent check that Devpost text matches any
-   pushed numbers; no other account edits needed.
+1. Parent: push local commits (82f11f1 full-corpus + this audit diff)
+   or judges keep seeing the 240-series repo/Pages; then verify Pages
+   demo + Devpost text + video description live after reload.
+2. Optional Devpost edit: add the Limitations paragraph from
+   docs/SUBMISSION-DRAFT.md; do not re-apply the full-corpus edit doc
+   blindly. Decide re-record vs description disclosure for video.
+3. Biggest remaining product gap vs Tells/Skyline/SHIFT: opponent-
+   specific tables. Needs a full-corpus reparse (memory-tight on
+   2026-12-30, not attempted) + shrinkage to league table + held-out
+   evaluation before any claim. Buy-type strata likewise unparsed.
+4. Before deadline: final parent check Devpost = pushed numbers.
 
 ## Honest odds (2026-12-28)
-Category 1 cash prize (winner $6,000 / runner-up $2,000): **4–6%**
-(full-corpus parity closed, calibration 1.4 pp, temporal +12.9 pp;
-headline rate slightly lower than the 240-series estimate). Category
-win <1%. Applying the Devpost edit + refreshed video keeps 4–6%;
-leaving stale 240-series text/video numbers would drop it to ~3–5%.
+Category 1 cash prize (winner $6,000 / runner-up $2,000): **4–6%** if
+pushed + live-verified (full-corpus parity, calibration 1.4 pp,
+temporal +12.9 pp; audit pass removes stale-number/overclaim risk but
+does not close the opponent-specific gap vs Tells/Skyline/SHIFT, and
+the field strengthened since 28 Dec). Category win <1%. If the local
+full-corpus/audit commits stay unpushed and judges see 240-series
+repo/Pages, drop to ~3–5%.

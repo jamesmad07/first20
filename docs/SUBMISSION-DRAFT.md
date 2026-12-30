@@ -40,9 +40,10 @@ will they hit, and how trustworthy is the tell?
   ranked by Wilson lower bound, minimum n=20.
 - Most-readable attacking teams table, Cloud9 self-scout, and a
   downloadable one-page match-prep brief (print/PDF too).
-- Judges/coaches can import a GRID .jsonl feed locally in the browser
-  (counted client-side, never uploaded) or re-run the pipeline on
-  their own clone of the official starter data.
+- Judges/coaches can count a GRID .jsonl feed locally in the browser
+  (client-side counter, never uploaded; it does not recompute the
+  model) or re-run the pipeline on their own clone of the official
+  starter data.
 
 ## The data-backed tactical insight (Category 1 requirement)
 Sample: the full official GRID corpus — all 857 series, 42,798
@@ -55,8 +56,10 @@ rounds, 2,148 games, 13 maps; 29,085 planted rounds
    bootstrap 95% [+9.9, +12.8] pp. But stratified by plant time:
    fast executes (plant <35s) lift **+30.8 pp** (84.5% vs 53.7%,
    n=2,112), while slow rounds (≥60s) lift only +0.3 pp (n=3,365).
-   Coaching rule: stack on a strong early tell only when the round
-   tempo is fast; on slow defaults the tell rotates away.
+   Coaching rule: stack on a strong early tell only with live fast-tempo
+   confirmation; on slow defaults the tell rotates away. (Plant time
+   itself is retrospective — known only later — so this stratum
+   diagnoses when the tell held rather than serving as a 20s input.)
 2. **Mid utility on 3-site maps is usually a fake.** Haven B-strong
    early utility converted to an A hit 43.4% of the time vs B 21.4%
    (train n=2,849); Lotus B-strong → A 40.2% vs B 24.3% (n=2,487).
@@ -86,7 +89,7 @@ rounds, 2,148 games, 13 maps; 29,085 planted rounds
   (train earliest 600 series, test latest 257: 61.3% vs 48.5%, lift
   +12.9 pp, bootstrap [+11.6, +14.2] pp, n=8,635), probability
   calibration (promised vs happened within 1.4 pp in every bin),
-  Wilson intervals on every rate, and every model variant reported
+  Wilson intervals on headline rates, and every model variant reported
   (pooled, first-cast, 0–10s, recon/smoke-only, Operator pivot
   n=158) — including the weak ones.
 - License discipline: raw GRID data lives in a sibling clone outside
@@ -99,7 +102,7 @@ Built and verified in **JetBrains WebStorm 2026.3.2**: project opened
 in the IDE with shared `.idea/` settings committed, code inspections
 run and triaged in writing (one real accessibility fix applied — a
 form label association), formatter applied to the UI, and the Python
-pipeline test suite re-run green (5/5) afterwards. Evidence:
+pipeline test suite re-run green afterwards (suite now 7/7). Evidence:
 docs/JETBRAINS.md and docs/webstorm-first20.png in the repo. The AI
 workflow story (bonus prize) is in AI_WORKFLOW.md.
 
@@ -114,6 +117,15 @@ workflow story (bonus prize) is in AI_WORKFLOW.md.
 - Bootstrap intervals jittered between runs until rounds were sorted
   before evaluation; re-runs are now byte-identical.
 
+## Limitations (stated, not buried)
+Accuracy is conditional on a plant (68.0% label coverage; unplanted
+rounds excluded). Cast position is throw origin, not landing spot, and
+zones are nearest plant-site clusters. The model is league-pooled per
+map, not opponent-specific. Pattern bars are train conversions;
+headline/temporal numbers are held-out. The stack/hold rule is a fixed
+evidence threshold, not a validated round-win policy. Strongest
+ability tells and team readability are exploratory/descriptive.
+
 ## What's next
 Buy-type strata once economy fields are parsed, and per-opponent tell
-tables for match-week prep.
+tables (with shrinkage to the league table) for match-week prep.

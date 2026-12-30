@@ -15,7 +15,7 @@ most Category 1 entries. The workflow that made a late start viable:
    beat a per-map majority baseline on held-out series (split by match,
    never by round), the concept would pivot to an Operator-timing tell
    or stop. The Operator pivot was evaluated anyway and reported
-   honestly (subset n=37, weaker) instead of being hidden.
+   honestly (subset n=158, weaker) instead of being hidden.
 3. **Bugs found by the data, fixed by root cause.** The first real run
    showed a negative lift; debugging traced it to (a) clustering plant
    positions in per-axis normalised coordinates, which collapsed cast
@@ -41,4 +41,11 @@ most Category 1 entries. The workflow that made a late start viable:
 
 What AI did not do: invent numbers. An early synthetic-data UI mode is
 labelled in the UI with a warning banner and was removed from all
-headline claims once real GRID aggregates existed.
+headline claims once real GRID aggregates existed. A later audit pass
+(2026-12-30) hunted stale pre-full-corpus numbers and overclaims in the
+UI/docs (wrong small-n map labels, an outdated Operator subset size,
+“every rate” wording), added explicit limitations — planted-only
+accuracy, retrospective plant-time strata, league-pooled rather than
+opponent-specific, cast origin rather than landing spot — and extended
+`pipeline/verify_claims.py` so those stale tokens fail the claim audit
+if they return.
