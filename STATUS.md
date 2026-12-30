@@ -146,3 +146,11 @@ does not close the opponent-specific gap vs Tells/Skyline/SHIFT, and
 the field strengthened since 28 Dec). Category win <1%. If the local
 full-corpus/audit commits stay unpushed and judges see 240-series
 repo/Pages, drop to ~3–5%.
+
+## Slice 30 Des log-loss display (lokal, belum push)
+- Celah klaim: README menyebut log loss ditampilkan, UI tidak
+  menampilkannya. Ditutup dari agregat existing (tanpa GRID mentah):
+  log loss 0.7468 headline / 0.7555 temporal kini di kartu validasi +
+  brief export, apa adanya. Tes 7/7, verify_claims PASS.
+- Peluang cash tetap 4-6% bila ter-push+terverifikasi; juara <1%.
+  Gap terbesar tetap opponent-specific (butuh reparse, belum dikerjakan).
